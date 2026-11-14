@@ -1,0 +1,7 @@
+{
+  "objectives": [
+    { "id": "life", "name": "Search for signs of ancient life" },
+    { "id": "ice", "name": "Locate water ice" },
+    { "id": "weather", "name": "Study Mars weather and dust" }
+  ]
+}

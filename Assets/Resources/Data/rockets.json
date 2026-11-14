@@ -1,0 +1,8 @@
+{
+  "startingBudget": 100,
+  "rockets": [
+    { "id": "light", "name": "Light Lifter", "capacity": 60, "cost": 20, "note": "Cheap to fly, but every kilogram counts." },
+    { "id": "heavy", "name": "Heavy Lifter", "capacity": 100, "cost": 35, "note": "Balanced lift for most missions." },
+    { "id": "super", "name": "Super Heavy", "capacity": 140, "cost": 55, "note": "Huge lift, huge price." }
+  ]
+}

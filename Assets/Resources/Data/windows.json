@@ -1,0 +1,8 @@
+{
+  "note": "TODO replace with JPL Horizons-derived distances (https://ssd.jpl.nasa.gov/api/horizons.api). Never call the API live.",
+  "windows": [
+    { "id": "w1", "name": "Early window", "distanceMillionKm": 80 },
+    { "id": "w2", "name": "Mid window", "distanceMillionKm": 150 },
+    { "id": "w3", "name": "Late window", "distanceMillionKm": 250 }
+  ]
+}
