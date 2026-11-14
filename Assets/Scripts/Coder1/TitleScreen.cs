@@ -12,10 +12,11 @@ namespace MarsMission
     {
         private const float MarsDiameter = 820f;
         private const float MarsSpin = 0.006f;
-        private const float EarthDiameter = 170f;
+        private const float EarthDiameter = 150f;
         private const float EarthSpin = 0.02f;
         private const float TitleBlockX = 150f;
         private const float TitleBlockY = 200f;
+        private const float TitleWidth = 1150f;
         private const float UnderlineWidth = 780f;
         private const float UnderlineSweepWidth = 180f;
         private const float UnderlineSweepSeconds = 2.6f;
@@ -52,7 +53,7 @@ namespace MarsMission
             marsRest = mars.anchoredPosition;
 
             var earth = SceneryKit.Planet(root, PlanetKind.Earth, EarthDiameter, EarthSpin);
-            UIKit.PlaceCentered(earth, new Vector2(0f, 0f), new Vector2(120f, 110f), new Vector2(EarthDiameter, EarthDiameter));
+            UIKit.PlaceCentered(earth, new Vector2(0f, 0f), new Vector2(100f, 100f), new Vector2(EarthDiameter, EarthDiameter));
 
             BuildTitleBlock(root);
             BuildButtons(root);
@@ -64,7 +65,7 @@ namespace MarsMission
         private void BuildTitleBlock(RectTransform root)
         {
             titleBlock = UIKit.Rect("Title Block", root);
-            UIKit.Place(titleBlock, new Vector2(0f, 0.5f), new Vector2(TitleBlockX, TitleBlockY), new Vector2(900f, 300f));
+            UIKit.Place(titleBlock, new Vector2(0f, 0.5f), new Vector2(TitleBlockX, TitleBlockY), new Vector2(TitleWidth, 300f));
             titleGroup = titleBlock.gameObject.AddComponent<CanvasGroup>();
 
             var glowRt = UIKit.Rect("Title Glow", titleBlock);
@@ -75,7 +76,7 @@ namespace MarsMission
             titleGlow.raycastTarget = false;
 
             var title = UIKit.Label(titleBlock, GameData.Text("title.name"), Style.TitleSize, Palette.Text, true, TextAnchor.UpperLeft);
-            UIKit.Place(title.Rect, new Vector2(0f, 1f), Vector2.zero, new Vector2(900f, 90f));
+            UIKit.Place(title.Rect, new Vector2(0f, 1f), Vector2.zero, new Vector2(TitleWidth, 90f));
 
             var underline = UIKit.Rect("Underline", titleBlock);
             UIKit.Place(underline, new Vector2(0f, 1f), new Vector2(0f, -100f), new Vector2(UnderlineWidth, 2f));
@@ -106,7 +107,7 @@ namespace MarsMission
             {
                 var b = UIKit.Button(root, GameData.Text(keys[i]), styles[i], actions[i]);
                 var rt = (RectTransform)b.transform;
-                UIKit.Place(rt, new Vector2(0f, 0.5f), new Vector2(TitleBlockX, -90f - i * (Style.ButtonHeight + Style.Spacing)),
+                UIKit.Place(rt, new Vector2(0f, 0.5f), new Vector2(TitleBlockX, -40f - i * (Style.ButtonHeight + Style.Spacing)),
                     new Vector2(Style.ButtonWidth, Style.ButtonHeight));
                 buttons[i] = rt;
                 buttonGroups[i] = b.GetComponent<CanvasGroup>();

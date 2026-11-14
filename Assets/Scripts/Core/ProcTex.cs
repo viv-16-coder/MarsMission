@@ -24,6 +24,7 @@ namespace MarsMission
         private const int RoundedTexSize = 96;
         private const int GlowTexSize = 160;
         private const int ShapeTexSize = 128;
+        private const int LargeCircleTexSize = 512;
         private const int StarTexSize = 512;
         private const int NebulaTexSize = 256;
         private const int SurfaceWidth = 512;
@@ -52,6 +53,8 @@ namespace MarsMission
         /// <summary>9-sliced soft glow that sits outside a rounded rectangle (transparent inside).</summary>
         public static Sprite RoundedGlow => GetSprite("roundedGlow", RoundedGlow9Slice);
         public static Sprite Circle => GetSprite("circle", () => ShapeSprite(CircleTexture(ShapeTexSize)));
+        /// <summary>High-resolution circle for masking large discs such as planets (smooth edge at 800+ px).</summary>
+        public static Sprite LargeCircle => GetSprite("largeCircle", () => ShapeSprite(CircleTexture(LargeCircleTexSize)));
         public static Sprite GlowCircle => GetSprite("glowCircle", () => ShapeSprite(GlowCircleTexture(ShapeTexSize)));
         public static Sprite Ring => GetSprite("ring", () => ShapeSprite(RingTexture(ShapeTexSize, 6f)));
         public static Sprite Triangle => GetSprite("triangle", () => ShapeSprite(TriangleTexture(ShapeTexSize)));
@@ -82,7 +85,7 @@ namespace MarsMission
         {
             _ = RoundedFill; _ = RoundedOutline; _ = RoundedGlow; _ = Circle; _ = GlowCircle; _ = Ring; _ = Triangle;
             yield return null;
-            _ = Vignette; _ = SphereShade; _ = AtmosphereRim; _ = SpaceGradient;
+            _ = Vignette; _ = LargeCircle; _ = SphereShade; _ = AtmosphereRim; _ = SpaceGradient;
             yield return null;
             for (int i = 0; i < 3; i++) { _ = StarLayer(i); yield return null; }
             _ = Nebula; yield return null;
@@ -330,7 +333,7 @@ namespace MarsMission
                 for (int x = 0; x < size; x++)
                 {
                     float d = new Vector2(x + 0.5f - r, y + 0.5f - r).magnitude / r;
-                    float a = d > 1f ? Mathf.Clamp01(1f - (d - 1f) * 40f) : Mathf.Pow(d, 8f);
+                    float a = d > 1f ? Mathf.Clamp01(1f - (d - 1f) * 12f) * 0.8f : Mathf.Pow(d, 8f);
                     // Brighter on the lit (upper-left) side.
                     float side = 0.55f + 0.45f * Mathf.Clamp01(((r - x) + (y - r)) / (2f * r) + 0.5f);
                     px[y * size + x] = White(a * side * 0.9f);

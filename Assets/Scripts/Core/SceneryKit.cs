@@ -67,7 +67,7 @@ namespace MarsMission
             glowImg.color = mars ? MarsGlow : EarthGlow;
             glowImg.raycastTarget = false;
 
-            var disc = UIKit.AddImage(root, "Disc", ProcTex.Circle, Color.white);
+            var disc = UIKit.AddImage(root, "Disc", ProcTex.LargeCircle, Color.white);
             var mask = disc.gameObject.AddComponent<Mask>();
             mask.showMaskGraphic = false;
 

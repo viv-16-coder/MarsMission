@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace MarsMission
 {
     /// <summary>
-    /// Developer menu (Editor and development builds only): a DEV button bottom-left that opens a list of every
+    /// Developer menu (Editor and development builds only): a DEV button bottom-right that opens a list of every
     /// screen. Jumping to a screen first fills GameState with a plausible mid-run state for that point.
     /// </summary>
     public static class DevMenu
@@ -20,20 +20,19 @@ namespace MarsMission
         /// <summary>Resets static state (used when entering Play mode without a domain reload).</summary>
         public static void ResetStatics() => panel = null;
 
-        /// <summary>Adds the DEV button and hidden panel to the HUD layer. Does nothing in release builds.</summary>
+        /// <summary>Adds the DEV button and hidden panel to the HUD layer. Does nothing in release builds (Debug.isDebugBuild is true only in the Editor and development builds).</summary>
         public static void Install(RectTransform hud)
         {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (!Debug.isDebugBuild) return;
 
             var toggle = UIKit.Button(hud, "DEV", ButtonStyle.Ghost, Toggle);
-            UIKit.Place((RectTransform)toggle.transform, new Vector2(0f, 0f), new Vector2(Style.Spacing, Style.Spacing), new Vector2(110f, 48f));
+            UIKit.Place((RectTransform)toggle.transform, new Vector2(1f, 0f), new Vector2(-Style.Spacing, Style.Spacing), new Vector2(110f, 48f));
             toggle.Label.Size = Style.SmallSize;
 
             var ids = (ScreenId[])Enum.GetValues(typeof(ScreenId));
             float height = (ids.Length + 2) * (RowHeight + RowSpacing) + 70f;
             var bg = UIKit.Panel(hud, new Vector4(0f, 0f, 0f, 0f), Palette.WithAlpha(Palette.PanelOpaque, 0.95f), Palette.Amber);
-            UIKit.Place(bg.rectTransform, new Vector2(0f, 0f), new Vector2(Style.Spacing, 80f), new Vector2(PanelWidth, height));
+            UIKit.Place(bg.rectTransform, new Vector2(1f, 0f), new Vector2(-Style.Spacing, 80f), new Vector2(PanelWidth, height));
             panel = bg.gameObject;
 
             var title = UIKit.Label(bg.rectTransform, "DEV: jump to screen", Style.SmallSize, Palette.Amber, true, TextAnchor.UpperCenter);
@@ -50,7 +49,6 @@ namespace MarsMission
             AddRow(column, "Reset GameState", () => { GameState.ResetAll(); UIKit.Toast("GameState reset."); });
             AddRow(column, "Close", Toggle);
             panel.SetActive(false);
-#endif
         }
 
         private static void AddRow(RectTransform column, string text, Action onClick)
