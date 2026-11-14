@@ -1,0 +1,4 @@
+<!-- AI-assisted: Claude Code. Keeps every game type in WebGL builds: screens are found by reflection. -->
+<linker>
+  <assembly fullname="Assembly-CSharp" preserve="all"/>
+</linker>
