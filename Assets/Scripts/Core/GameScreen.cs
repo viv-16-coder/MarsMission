@@ -47,6 +47,16 @@ namespace MarsMission
         /// <summary>Called every frame while this screen is current, with unscaled delta time.</summary>
         public virtual void Tick(float dt) { }
 
+        /// <summary>This screen's name (a <see cref="ScreenNames"/> constant).</summary>
+        public string Name => ScreenNames.Of(Id);
+
+        /// <summary>Fades to another screen by name, for example Go(ScreenNames.Strike).</summary>
+        protected static void Go(string name)
+        {
+            var manager = ScreenManager.Instance;
+            if (manager != null) manager.Show(name);
+        }
+
         /// <summary>Fades to another screen.</summary>
         protected static void Go(ScreenId id)
         {

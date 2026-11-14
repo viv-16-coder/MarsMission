@@ -23,6 +23,8 @@ namespace MarsMission
         private readonly Dictionary<ScreenId, GameScreen> screens = new Dictionary<ScreenId, GameScreen>();
         private readonly Dictionary<Type, GameScreen> screensByType = new Dictionary<Type, GameScreen>();
         private readonly Dictionary<ScreenId, GameScreen> placeholders = new Dictionary<ScreenId, GameScreen>();
+        /// <summary>Registry by name: both the screen name ("Strike") and the class name ("StrikeScreen"), case-insensitive.</summary>
+        private readonly Dictionary<string, GameScreen> screensByName = new Dictionary<string, GameScreen>(StringComparer.OrdinalIgnoreCase);
 
         private RectTransform screenLayer;
         private Image fade;
@@ -68,12 +70,38 @@ namespace MarsMission
             }
             screens[screen.Id] = screen;
             screensByType[screen.GetType()] = screen;
+            screensByName[ScreenNames.Of(screen.Id)] = screen;
+            screensByName[screen.GetType().Name] = screen;
         }
 
         /// <summary>True if a real (non-placeholder) screen exists for this id.</summary>
         public bool HasScreen(ScreenId id) => screens.ContainsKey(id);
 
-        /// <summary>Fades to a screen. Shows a placeholder if that screen is not built yet.</summary>
+        /// <summary>True if a real (non-placeholder) screen exists for this screen name or class name.</summary>
+        public bool HasScreen(string name) => !string.IsNullOrEmpty(name) && screensByName.ContainsKey(name);
+
+        /// <summary>
+        /// Fades to a screen by name: a <see cref="ScreenNames"/> constant such as "Strike" (preferred), or a class name
+        /// such as "StrikeScreen". Case-insensitive. If the name is valid but no class exists yet, logs a warning and shows
+        /// a PlaceholderScreen. If the name is unknown, logs a warning and stays on the current screen.
+        /// </summary>
+        public void Show(string name)
+        {
+            if (!string.IsNullOrEmpty(name) && screensByName.TryGetValue(name, out var screen))
+            {
+                Show(screen.Id);
+                return;
+            }
+            if (ScreenNames.TryGetId(name, out var id))
+            {
+                Show(id); // no class yet: Resolve warns and shows the placeholder
+                return;
+            }
+            Debug.LogWarning("[MarsMission] Show(\"" + name + "\"): unknown screen name. Valid names: " +
+                             string.Join(", ", ScreenNames.All) + ". Staying on the current screen.");
+        }
+
+        /// <summary>Fades to a screen. Shows a placeholder (with a warning) if that screen is not built yet.</summary>
         public void Show(ScreenId id)
         {
             var next = Resolve(id);
@@ -111,6 +139,8 @@ namespace MarsMission
         private GameScreen Resolve(ScreenId id)
         {
             if (screens.TryGetValue(id, out var screen)) return screen;
+            Debug.LogWarning("[MarsMission] No screen class for \"" + ScreenNames.Of(id) + "\" yet (built in " +
+                             ScreenFlow.Owner(id) + "). Showing PlaceholderScreen.");
             if (!placeholders.TryGetValue(id, out screen))
             {
                 screen = new PlaceholderScreen(id);
