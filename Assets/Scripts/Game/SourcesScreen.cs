@@ -29,7 +29,7 @@ namespace MarsMission
             UIKit.Stretch(dataLabel.Rect, 30f, 20f, 26f, 50f);
 
             var balance = C1Layout.Glass(stage, 1020f, 104f, 1880f, 360f).rectTransform;
-            C1Layout.Caption(balance, "GAME-BALANCE PLACEHOLDERS (NOT MEASURED DATA)");
+            C1Layout.Caption(balance, "GAME-BALANCE VALUES (NOT MEASURED DATA)");
             var balanceText = UIKit.Label(balance,
                 GameData.Text("sources.balance") + " This includes: rocket capacities and costs, part masses and effects, instrument values, " +
                 "launch-window distances (80, 150, 250 million km), transfer days (240, 210, 170), the Equatorial Plain and High-Latitude Ice " +

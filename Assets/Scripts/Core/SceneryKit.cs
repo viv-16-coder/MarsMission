@@ -201,7 +201,8 @@ namespace MarsMission
                 return root;
             }
             var bottom = new Vector2(0.5f, 0f);
-            Shape(root, "Dome", ProcTex.Circle, tint, bottom, new Vector2(0f, -width * 0.2f), new Vector2(width * 0.72f, width * 0.72f));
+            root.gameObject.AddComponent<RectMask2D>(); // clips the lower half of the dome at ground level
+            Shape(root, "Dome", ProcTex.LargeCircle, tint, bottom, new Vector2(0f, -width * 0.2f), new Vector2(width * 0.72f, width * 0.72f));
             Rounded(root, "Base", tint, bottom, Vector2.zero, new Vector2(width, width * 0.22f), 6f);
             Rounded(root, "Airlock", tint, bottom, new Vector2(width * 0.42f, 0f), new Vector2(width * 0.18f, width * 0.3f), 8f);
             var light = Rounded(root, "Window Strip", Palette.WithAlpha(Palette.Amber, 0.85f), bottom,

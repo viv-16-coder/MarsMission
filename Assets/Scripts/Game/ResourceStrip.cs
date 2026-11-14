@@ -97,7 +97,7 @@ namespace MarsMission
 
             var name = UIKit.Label(rt, Names[i], 15f, Colors[i], true, TextAnchor.UpperLeft);
             UIKit.Stretch(name.Rect, 54f, 0f, 6f, 7f);
-            var readout = UIKit.Label(rt, "-", 19f, Palette.Text, true, TextAnchor.LowerLeft);
+            var readout = UIKit.Label(rt, "-", 17f, Palette.Text, true, TextAnchor.LowerLeft);
             UIKit.Stretch(readout.Rect, 54f, BarHeight + 9f, 6f, 0f);
 
             var track = UIKit.Rect("Track", rt);

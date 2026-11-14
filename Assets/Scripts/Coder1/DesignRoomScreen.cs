@@ -33,6 +33,7 @@ namespace MarsMission
         private const string WhyPrefix = "Why this matters: ";
         private const string MaxInstrumentsMessage = "Max 3 instruments. Remove one first.";
 
+        private static readonly string[] TeamShortNames = { "PLANNER", "ENGINEER", "SCIENCE LEAD", "RESOURCES" };
         private static readonly Color PipOff = Palette.WithAlpha(Palette.MutedText, 0.25f);
         private static readonly Color InstrumentOn = Palette.WithAlpha(Palette.Cyan, 0.22f);
 
@@ -351,20 +352,20 @@ namespace MarsMission
 
             float draw = GameRules.MeanInstrumentPowerDraw();
             bool noPower = GameState.solarLevel == 0 && GameState.instrumentIds.Count > 0;
-            strip.Set(ResourceKind.Power, GameRules.SolarFactor() / 2.2f, "solar x" + GameRules.SolarFactor().ToString("0.0") + " · draw " + draw.ToString("0.#"), noPower);
+            strip.Set(ResourceKind.Power, GameRules.SolarFactor() / 2.2f, "x" + GameRules.SolarFactor().ToString("0.0") + " sun · " + draw.ToString("0.#") + " draw", noPower);
 
             float perSample = GameRules.DataPerSample();
             float downlink = GameRules.DownlinkPerSend() * Balance.MaxDataSends;
             float made = perSample * Balance.MaxSamples;
-            strip.Set(ResourceKind.Data, made > 0f ? downlink / made : 1f, made.ToString("0") + " made · " + downlink.ToString("0") + " sendable",
+            strip.Set(ResourceKind.Data, made > 0f ? downlink / made : 1f, downlink.ToString("0") + " of " + made.ToString("0") + " home",
                 made > 0f && downlink < made * 0.5f);
 
             var window = GameData.FindWindow(GameState.windowId);
             float delay = window != null ? GameRules.SignalDelayMinutes(window.distanceMillionKm) : 0f;
             strip.Set(ResourceKind.Comms, GameState.antennaLevel / 3f,
-                (window != null ? delay.ToString("0.0") + " min" : "no window") + " · " + GameRules.DownlinkPerSend().ToString("0") + "/send");
+                window != null ? delay.ToString("0.0") + " min delay" : "no window");
             strip.Set(ResourceKind.Time, window != null ? 1f - window.distanceMillionKm / Balance.MaxEarthMarsMillionKm : 0f,
-                window != null ? window.distanceMillionKm.ToString("0") + " M km · " + Balance.TransitDays[Balance.SpeedNormal].ToString("0") + " d" : "choose a window");
+                window != null ? "about " + Balance.TransitDays[Balance.SpeedNormal].ToString("0") + " days" : "no window");
 
             string objective = GameState.objectiveId;
             strip.SetCritical(ResourceKind.Mass, objective == "ice");
@@ -502,8 +503,8 @@ namespace MarsMission
             {
                 for (int i = 0; i < advisors.Length; i++)
                 {
-                    advisors[i].Name.Text = GameRules.TeamRoleNames[i];
-                    SetAdvisor(i, (GameRules.TeamGoalMet(i) ? "<color=#4ADE80>GOAL MET.</color> " : "<color=#FFB347>NOT YET.</color> ") + GameRules.TeamGoalTexts[i]);
+                    advisors[i].Name.Text = TeamShortNames[i];
+                    SetAdvisor(i, (GameRules.TeamGoalMet(i) ? "GOAL MET. " : "NOT YET. ") + GameRules.TeamGoalTexts[i]);
                 }
                 return;
             }
