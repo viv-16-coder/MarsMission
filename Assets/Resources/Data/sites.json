@@ -1,14 +1,56 @@
 {
   "note": "Jezero coordinates are real (Caltech). ALL other values are game-balance numbers, NOT measured data. TODO replace with NASA-sourced values.",
   "sites": [
-    { "id": "jezero", "name": "Jezero Crater", "hasCoordinates": true, "lat": 18.4386, "lon": 77.5031,
-      "slopeDeg": 4, "rockPct": 8, "sunlight": 0.9, "iceAccess": 0.2, "science": 0.9, "distanceToTargetKm": 3,
-      "text": "Ancient river delta crater", "todo": "TODO replace slope, rock, sunlight, ice and science with NASA-sourced values" },
-    { "id": "plain", "name": "Equatorial Plain (placeholder)", "hasCoordinates": false, "lat": 0, "lon": 0,
-      "slopeDeg": 1.5, "rockPct": 5, "sunlight": 1.0, "iceAccess": 0.0, "science": 0.4, "distanceToTargetKm": 1,
-      "text": "", "todo": "TODO replace all values with NASA-sourced values" },
-    { "id": "ice", "name": "High-Latitude Ice Terrain (placeholder)", "hasCoordinates": false, "lat": 0, "lon": 0,
-      "slopeDeg": 6, "rockPct": 14, "sunlight": 0.5, "iceAccess": 0.9, "science": 0.7, "distanceToTargetKm": 6,
-      "text": "", "todo": "TODO replace all values with NASA-sourced values" }
+    {
+      "id": "jezero",
+      "name": "Jezero Crater",
+      "hasCoordinates": true,
+      "lat": 18.4386,
+      "lon": 77.5031,
+      "slopeDeg": 4,
+      "rockPct": 8,
+      "sunlight": 0.9,
+      "iceAccess": 0.2,
+      "science": 0.9,
+      "distanceToTargetKm": 3,
+      "text": "Ancient river delta crater",
+      "todo": "TODO replace slope, rock, sunlight, ice and science with NASA-sourced values",
+      "mapX": 0.715,
+      "mapY": 0.602
+    },
+    {
+      "id": "plain",
+      "name": "Equatorial Plain (placeholder)",
+      "hasCoordinates": false,
+      "lat": 0,
+      "lon": 0,
+      "slopeDeg": 1.5,
+      "rockPct": 5,
+      "sunlight": 1.0,
+      "iceAccess": 0.0,
+      "science": 0.4,
+      "distanceToTargetKm": 1,
+      "text": "",
+      "todo": "TODO replace all values with NASA-sourced values",
+      "mapX": 0.33,
+      "mapY": 0.5
+    },
+    {
+      "id": "ice",
+      "name": "High-Latitude Ice Terrain (placeholder)",
+      "hasCoordinates": false,
+      "lat": 0,
+      "lon": 0,
+      "slopeDeg": 6,
+      "rockPct": 14,
+      "sunlight": 0.5,
+      "iceAccess": 0.9,
+      "science": 0.7,
+      "distanceToTargetKm": 6,
+      "text": "",
+      "todo": "TODO replace all values with NASA-sourced values",
+      "mapX": 0.52,
+      "mapY": 0.86
+    }
   ]
 }

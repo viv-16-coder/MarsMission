@@ -13,7 +13,10 @@ namespace MarsMission
     public static class Bootstrap
     {
         private const int CanvasSortingOrder = 10;
-        private const float MuteButtonWidth = 200f;
+        private const float MuteButtonWidth = 132f;
+        private const float MenuButtonWidth = 96f;
+        private const float HelpButtonWidth = 52f;
+        private const float HudGap = 8f;
         private const float MuteButtonHeight = 52f;
 
         private static bool started;
@@ -30,6 +33,7 @@ namespace MarsMission
             AudioSynth.ResetStatics();
             ScreenManager.ResetStatics();
             DevMenu.ResetStatics();
+            LearnCards.ResetStatics();
         }
 
         /// <summary>Entry point: runs once after the first scene loads.</summary>
@@ -51,6 +55,8 @@ namespace MarsMission
             var background = Layer("Background", canvasRect);
             var screens = Layer("Screens", canvasRect);
             var hud = Layer("HUD", canvasRect);
+            var popups = Layer("Popups", canvasRect);
+            LearnCards.Configure(popups);
             var toasts = Layer("Toasts", canvasRect);
             var tooltips = Layer("Tooltips", canvasRect);
             var fadeLayer = Layer("Fade", canvasRect);
@@ -94,10 +100,29 @@ namespace MarsMission
                 new Vector2(MuteButtonWidth, MuteButtonHeight));
             mute.Label.Size = Style.SmallSize;
             AudioSynth.MuteChanged += m => { if (mute != null) mute.Text = MuteText(m); };
+            UIKit.Tooltip(mute.gameObject, "Turn all sound on or off.");
+
+            var menu = UIKit.Button(hud, "MENU", ButtonStyle.Ghost, BackToTitle);
+            UIKit.Place((RectTransform)menu.transform, new Vector2(1f, 1f),
+                new Vector2(-Style.Spacing - MuteButtonWidth - HudGap, -Style.Spacing), new Vector2(MenuButtonWidth, MuteButtonHeight));
+            menu.Label.Size = Style.SmallSize;
+            UIKit.Tooltip(menu.gameObject, "Restart: go back to the title screen.");
+
+            var help = UIKit.Button(hud, "?", ButtonStyle.Secondary, LearnCards.ShowForCurrentScreen);
+            UIKit.Place((RectTransform)help.transform, new Vector2(1f, 1f),
+                new Vector2(-Style.Spacing - MuteButtonWidth - MenuButtonWidth - HudGap * 2f, -Style.Spacing), new Vector2(HelpButtonWidth, MuteButtonHeight));
+            UIKit.Tooltip(help.gameObject, "Learn: the real science behind this screen.");
             DevMenu.Install(hud);
         }
 
-        private static string MuteText(bool muted) => muted ? "SOUND: OFF" : "SOUND: ON";
+        private static string MuteText(bool muted) => muted ? "MUTED" : "SOUND ON";
+
+        private static void BackToTitle()
+        {
+            LearnCards.Hide();
+            GameState.ResetAll();
+            if (ScreenManager.Instance != null) ScreenManager.Instance.Show(ScreenNames.Title);
+        }
 
         private static void SetUpCamera()
         {

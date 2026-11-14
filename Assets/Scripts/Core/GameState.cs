@@ -21,13 +21,17 @@ namespace MarsMission {
     // Results
     public static float scoreScience, scoreSafety, scoreBudget, scoreResources, scoreTotal; public static bool missionLost; public static string lostReason;
     public static bool judgeMode;
+    // Data, time and events
+    public static float dataGenerated, dataReturned, transitDays; public static int sendsUsed; public static bool coasted, stormSeen;
+    // Settings chosen on the Title screen (NOT cleared by ResetAll)
+    public static int difficulty = Balance.DifficultyNormal; public static bool teamMode;
 
     /// <summary>Default distance before a launch window is chosen (the Mid window).</summary>
     public const float DefaultDistanceMillionKm = 150f;
 
     /// <summary>Resets every field to its starting value. Speed mode starts at Normal; part levels start at each part's minimum.</summary>
     public static void ResetAll() {
-      objectiveId = null; rocketId = null; capacity = 0; budgetLeft = Balance.DefaultStartingBudget; massUsed = 0f;
+      objectiveId = null; rocketId = null; capacity = 0; budgetLeft = Balance.StartingBudgetByDifficulty[UnityEngine.Mathf.Clamp(difficulty, 0, 2)]; massUsed = 0f;
       shieldingLevel = 0; fuelLevel = 1; foodLevel = 1; solarLevel = 0; antennaLevel = 1; sparesLevel = 0;
       if (instrumentIds == null) instrumentIds = new(); else instrumentIds.Clear();
       windowId = null; distanceMillionKm = DefaultDistanceMillionKm;
@@ -39,7 +43,9 @@ namespace MarsMission {
 
       siteId = null; siteName = null; landingRisk = 0f; landingDamage = 0f; distanceToTargetKm = 0f;
 
-      surfaceFood = Balance.SurfaceFoodStart; surfaceWater = Balance.SurfaceWaterStart; surfacePower = Balance.SurfacePowerStart;
+      float supply = Balance.SupplyMultiplier[UnityEngine.Mathf.Clamp(difficulty, 0, 2)];
+      surfaceFood = Balance.SurfaceFoodStart * supply; surfaceWater = Balance.SurfaceWaterStart * supply; surfacePower = Balance.SurfacePowerStart * supply;
+      dataGenerated = 0f; dataReturned = 0f; transitDays = 0f; sendsUsed = 0; coasted = false; stormSeen = false;
       step = 0; samples = 0; dataSent = false; baseDeployed = false; solarDeployed = false; driven = false; solarEfficiency = 1f;
 
       scoreScience = 0f; scoreSafety = 0f; scoreBudget = 0f; scoreResources = 0f; scoreTotal = 0f;

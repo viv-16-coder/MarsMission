@@ -38,6 +38,8 @@ namespace MarsMission
         private readonly CanvasGroup[] buttonGroups = new CanvasGroup[3];
         private readonly Vector2[] buttonRest = new Vector2[3];
         private RectTransform moteLayer;
+        private KitButton difficultyButton;
+        private KitButton teamButton;
         private ParticleEmitter motes;
         private TweenHandle glowPulse;
         private float time;
@@ -113,11 +115,23 @@ namespace MarsMission
                 buttonGroups[i] = b.GetComponent<CanvasGroup>();
                 buttonRest[i] = rt.anchoredPosition;
             }
+
+            float settingsY = -40f - buttons.Length * (Style.ButtonHeight + Style.Spacing) + 8f;
+            float half = (Style.ButtonWidth - Style.Spacing) * 0.5f;
+            difficultyButton = UIKit.Button(root, string.Empty, ButtonStyle.Ghost, CycleDifficulty);
+            UIKit.Place((RectTransform)difficultyButton.transform, new Vector2(0f, 0.5f), new Vector2(TitleBlockX, settingsY), new Vector2(half, 56f));
+            difficultyButton.Label.Size = 18f;
+            UIKit.Tooltip(difficultyButton.gameObject, "Easy: budget 120, slower leak, no dust storm. Normal: budget 100. Hard: budget 85, faster leak, earlier and stronger dust storm.");
+            teamButton = UIKit.Button(root, string.Empty, ButtonStyle.Ghost, ToggleTeam);
+            UIKit.Place((RectTransform)teamButton.transform, new Vector2(0f, 0.5f), new Vector2(TitleBlockX + half + Style.Spacing, settingsY), new Vector2(half, 56f));
+            teamButton.Label.Size = 18f;
+            UIKit.Tooltip(teamButton.gameObject, "Up to four players share one ship. Each role has its own goal; every goal met adds 2.5 points.");
         }
 
         public override void OnShow()
         {
             time = 0f;
+            RefreshSettings();
             var starfield = ScreenManager.Instance != null ? ScreenManager.Instance.Starfield : null;
             if (starfield != null)
             {
@@ -176,6 +190,30 @@ namespace MarsMission
             Go(ScreenId.Takeoff);
         }
 
-        private static void OpenSources() => Go(ScreenId.Sources);
+        private static void OpenSources()
+        {
+            SourcesScreen.ReturnTo = ScreenId.Title;
+            Go(ScreenId.Sources);
+        }
+
+        private void CycleDifficulty()
+        {
+            GameState.difficulty = (GameRules.Difficulty() + 1) % Balance.DifficultyNames.Length;
+            RefreshSettings();
+        }
+
+        private void ToggleTeam()
+        {
+            GameState.teamMode = !GameState.teamMode;
+            RefreshSettings();
+        }
+
+        private void RefreshSettings()
+        {
+            int d = GameRules.Difficulty();
+            difficultyButton.Text = "Difficulty: " + Balance.DifficultyNames[d];
+            teamButton.Text = GameState.teamMode ? "Team Mode: ON (4 roles)" : "Team Mode: off";
+            teamButton.Label.Color = GameState.teamMode ? Palette.Cyan : Palette.MutedText;
+        }
     }
 }

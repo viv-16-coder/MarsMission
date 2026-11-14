@@ -1,28 +1,162 @@
 {
   "parts": [
-    { "id": "shielding", "name": "Shielding", "minLevel": 0, "maxLevel": 3,
-      "mass": [0, 6, 12, 18], "cost": [0, 4, 8, 12],
-      "breachMultiplier": [1.0, 0.75, 0.5, 0.3], "partsNeeded": [6, 5, 4, 3],
-      "why": "Thicker shielding makes a micrometeoroid breach smaller, so it leaks slower and needs fewer parts to seal." },
-    { "id": "fuel", "name": "Fuel", "minLevel": 1, "maxLevel": 3,
-      "mass": [10, 18, 26], "cost": [6, 11, 16],
-      "fuelCapacity": [80, 110, 140],
-      "why": "More fuel lets you fly faster. Run dry and you coast to Mars at half speed." },
-    { "id": "food", "name": "Food and water", "minLevel": 1, "maxLevel": 3,
-      "mass": [8, 14, 20], "cost": [4, 8, 12],
-      "foodStart": [60, 100, 140],
-      "why": "The crew eats every second of the journey. Low food hurts morale and margins." },
-    { "id": "solar", "name": "Solar", "minLevel": 0, "maxLevel": 3,
-      "mass": [0, 6, 12, 18], "cost": [0, 4, 8, 12],
-      "transitGenerationPerSecond": [0, 0.08, 0.14, 0.20], "solarFactor": [0.3, 1.0, 1.6, 2.2],
-      "why": "Panels recharge power in space and on Mars. Mars gets about 43 percent of Earth's sunlight." },
-    { "id": "antenna", "name": "Antenna", "minLevel": 1, "maxLevel": 3,
-      "mass": [3, 6, 10], "cost": [3, 6, 10],
-      "dataFactor": [0.6, 1.0, 1.4],
-      "why": "A bigger dish sends more science data home across millions of kilometres." },
-    { "id": "spares", "name": "Spare parts", "minLevel": 0, "maxLevel": 3,
-      "mass": [0, 4, 8, 12], "cost": [0, 3, 6, 9],
-      "partsAvailable": [4, 6, 8, 10],
-      "why": "Spare parts are what you repair the hull with. Too few and the leak never fully stops." }
+    {
+      "id": "shielding",
+      "name": "Shielding",
+      "minLevel": 0,
+      "maxLevel": 3,
+      "mass": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "cost": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "breachMultiplier": [
+        1.0,
+        0.75,
+        0.5,
+        0.3
+      ],
+      "partsNeeded": [
+        6,
+        5,
+        4,
+        3
+      ],
+      "why": "Thicker shielding makes a micrometeoroid breach smaller, so it leaks slower and needs fewer parts to seal."
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel",
+      "minLevel": 1,
+      "maxLevel": 3,
+      "mass": [
+        10,
+        18,
+        26
+      ],
+      "cost": [
+        6,
+        11,
+        16
+      ],
+      "fuelCapacity": [
+        80,
+        110,
+        140
+      ],
+      "why": "More fuel lets you fly faster. Run dry and you coast to Mars at half speed."
+    },
+    {
+      "id": "food",
+      "name": "Food and water",
+      "minLevel": 1,
+      "maxLevel": 3,
+      "mass": [
+        8,
+        14,
+        20
+      ],
+      "cost": [
+        4,
+        8,
+        12
+      ],
+      "foodStart": [
+        60,
+        100,
+        140
+      ],
+      "why": "The crew eats every second of the journey. Low food hurts morale and margins."
+    },
+    {
+      "id": "solar",
+      "name": "Solar",
+      "minLevel": 0,
+      "maxLevel": 3,
+      "mass": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "cost": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "transitGenerationPerSecond": [
+        0,
+        0.08,
+        0.14,
+        0.2
+      ],
+      "solarFactor": [
+        0.3,
+        1.0,
+        1.6,
+        2.2
+      ],
+      "why": "Panels recharge power in space and on Mars. Mars gets about 43 percent of Earth's sunlight."
+    },
+    {
+      "id": "antenna",
+      "name": "Antenna",
+      "minLevel": 1,
+      "maxLevel": 3,
+      "mass": [
+        3,
+        6,
+        10
+      ],
+      "cost": [
+        3,
+        6,
+        10
+      ],
+      "dataFactor": [
+        0.6,
+        1.0,
+        1.4
+      ],
+      "why": "A bigger dish sends more science data home across millions of kilometres.",
+      "downlinkPerSend": [
+        12,
+        20,
+        28
+      ]
+    },
+    {
+      "id": "spares",
+      "name": "Spare parts",
+      "minLevel": 0,
+      "maxLevel": 3,
+      "mass": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "cost": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "partsAvailable": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "why": "Spare parts are what you repair the hull with. Too few and the leak never fully stops."
+    }
   ]
 }

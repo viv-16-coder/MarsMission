@@ -101,11 +101,11 @@ namespace MarsMission
 
         // ---------- Scoring ----------
         public const float ScienceMax = 40f;
-        public const float ScienceSampleWeight = 0.45f;
+        public const float ScienceSampleWeight = 0.40f;
         public const float ScienceInstrumentWeight = 0.25f;
         public const float ScienceInstrumentDivisor = 30f;
         public const float ScienceObjectiveWeight = 0.15f;
-        public const float ScienceDataWeight = 0.15f;
+        public const float ScienceDataWeight = 0.20f;
         public const float DataFactorMax = 1.4f;
         public const float ObjectiveMatchFull = 1f;
         public const float ObjectiveMatchHalf = 0.5f;
@@ -130,6 +130,40 @@ namespace MarsMission
         // ---------- Judge Mode ----------
         public const float JudgeTransitSeconds = 15f;
         public const int JudgeBaseSteps = 8;
+
+        // ---------- Difficulty (index 0 Easy, 1 Normal, 2 Hard) ----------
+        public const int DifficultyEasy = 0;
+        public const int DifficultyNormal = 1;
+        public const int DifficultyHard = 2;
+        public static readonly string[] DifficultyNames = { "Easy", "Normal", "Hard" };
+        public static readonly float[] StartingBudgetByDifficulty = { 120f, 100f, 85f };
+        public static readonly float[] LeakMultiplier = { 0.8f, 1f, 1.25f };
+        public static readonly float[] SupplyMultiplier = { 1.2f, 1f, 0.85f };
+        /// <summary>First dust-storm step per difficulty (-1 = no storm).</summary>
+        public static readonly int[] DustStormStepByDifficulty = { -1, 7, 5 };
+        public static readonly float[] DustStormEfficiencyByDifficulty = { 1f, 0.4f, 0.3f };
+        public const int DustStormLengthSteps = 3;
+        /// <summary>Dust storm step in Judge Mode (so the short demo still shows it).</summary>
+        public const int JudgeDustStormStep = 5;
+
+        // ---------- Data and time ----------
+        public const int MaxDataSends = 3;
+        /// <summary>Transfer time in days per speed mode (simplified game scale).</summary>
+        public static readonly float[] TransitDays = { 240f, 210f, 170f };
+        public const float MaxEarthMarsMillionKm = 401.3f;
+        public const float MinEarthMarsMillionKm = 55.7f;
+
+        // ---------- Team Mode ----------
+        public const int TeamRoles = 4;
+        public const float TeamBonusPerGoal = 2.5f;
+        public const float ScoreMax = 100f;
+        public const float TeamMassFraction = 0.9f;
+        public const float TeamMaxDelayMinutes = 15f;
+        public const int TeamMinShielding = 2;
+        public const int TeamMinSpares = 1;
+        public const int TeamMinMatchingInstruments = 2;
+        public const float TeamMinBudgetLeft = 15f;
+        public const int TeamMinFoodLevel = 2;
 
         // ---------- Real physics (SPEC section 13) ----------
         /// <summary>Mars surface gravity, m/s2 (NASA Mars Fact Sheet).</summary>

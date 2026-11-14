@@ -83,7 +83,7 @@ namespace MarsMission
                 case ScreenId.DesignRoom: return ScreenId.Takeoff;
                 case ScreenId.Takeoff: return ScreenId.Transit;
                 case ScreenId.Transit: return ScreenId.Strike;
-                case ScreenId.Strike: return ScreenId.Landing;
+                case ScreenId.Strike: return ScreenId.Transit;
                 case ScreenId.Landing: return ScreenId.Descent;
                 case ScreenId.Descent: return ScreenId.Base;
                 case ScreenId.Base: return ScreenId.Debrief;

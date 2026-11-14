@@ -117,6 +117,9 @@ namespace MarsMission
             GameState.driven = true;
             GameState.samples = Balance.MaxSamples;
             GameState.dataSent = true;
+            GameState.dataGenerated = GameRules.DataPerSample() * Balance.MaxSamples;
+            GameState.dataReturned = Mathf.Min(GameState.dataGenerated, GameRules.DownlinkPerSend() * 2f);
+            GameState.sendsUsed = 2;
             GameState.step = GameRules.TotalBaseSteps();
             GameState.surfaceFood = typicalSurfaceFood;
             GameState.surfaceWater = typicalSurfaceWater;

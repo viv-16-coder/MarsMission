@@ -30,6 +30,7 @@ namespace MarsMission
         private const float DefaultFoodStart = 60f;
         private const float DefaultSolarFactor = 0.3f;
         private const float DefaultDataFactor = 0.6f;
+        private const float DefaultDownlink = 12f;
 
         // ---------------- Design ----------------
 
@@ -106,7 +107,17 @@ namespace MarsMission
         }
 
         /// <summary>budgetLeft = startingBudget - rocketCost - sum of part and instrument costs.</summary>
-        public static float BudgetLeft() => GameData.StartingBudget - TotalCost();
+        public static float BudgetLeft() => StartingBudget() - TotalCost();
+
+        /// <summary>Starting budget for the chosen difficulty (Easy 120, Normal from rockets.json, Hard 85).</summary>
+        public static float StartingBudget()
+        {
+            int d = Difficulty();
+            return d == Balance.DifficultyNormal ? GameData.StartingBudget : Balance.StartingBudgetByDifficulty[d];
+        }
+
+        /// <summary>Difficulty index clamped to 0..2.</summary>
+        public static int Difficulty() => Mathf.Clamp(GameState.difficulty, Balance.DifficultyEasy, Balance.DifficultyHard);
 
         /// <summary>
         /// Checks the design. Returns false with a player-facing reason if the Launch button must stay disabled.
@@ -286,7 +297,7 @@ namespace MarsMission
         public static float LeakRate(float breachMultiplier, int partsPlaced, int partsNeeded)
         {
             float sealed01 = partsNeeded > 0 ? Mathf.Clamp01((float)partsPlaced / partsNeeded) : 1f;
-            return Balance.LeakBasePerSecond * breachMultiplier * (1f - sealed01);
+            return Balance.LeakBasePerSecond * breachMultiplier * Balance.LeakMultiplier[Difficulty()] * (1f - sealed01);
         }
 
         /// <summary>In-game minutes to show for the real seconds left before oxygen hits 0 (secondsToZero / 90 x 15).</summary>
@@ -349,7 +360,88 @@ namespace MarsMission
         }
 
         /// <summary>True during the optional dust storm (steps 7 to 9).</summary>
-        public static bool IsDustStormStep(int step) => step >= Balance.DustStormFirstStep && step <= Balance.DustStormLastStep;
+        public static bool IsDustStormStep(int step)
+        {
+            int first = DustStormFirstStep();
+            return first >= 0 && step >= first && step < first + Balance.DustStormLengthSteps;
+        }
+
+        /// <summary>First storm step for the difficulty (-1 = none). Judge Mode moves it earlier so the demo shows it.</summary>
+        public static int DustStormFirstStep()
+        {
+            int first = Balance.DustStormStepByDifficulty[Difficulty()];
+            return first >= 0 && GameState.judgeMode ? Balance.JudgeDustStormStep : first;
+        }
+
+        /// <summary>Solar efficiency during the dust storm for the difficulty.</summary>
+        public static float DustStormEfficiency() => Balance.DustStormEfficiencyByDifficulty[Difficulty()];
+
+        // ---------------- Data ----------------
+
+        /// <summary>Data units one sample generates: the sum of the chosen instruments' data volumes.</summary>
+        public static float DataPerSample()
+        {
+            float sum = 0f;
+            var ids = GameState.instrumentIds;
+            for (int i = 0; i < ids.Count; i++)
+            {
+                var inst = GameData.FindInstrument(ids[i]);
+                if (inst != null) sum += inst.dataVolume;
+            }
+            return sum;
+        }
+
+        /// <summary>Data units the antenna returns per Send (12 / 20 / 28).</summary>
+        public static float DownlinkPerSend()
+        {
+            var p = GameData.FindPart(PartIds.Antenna);
+            return p != null ? p.Get(p.downlinkPerSend, GameState.antennaLevel, DefaultDownlink) : DefaultDownlink;
+        }
+
+        /// <summary>Data generated but not yet returned to Earth.</summary>
+        public static float DataWaiting() => Mathf.Max(0f, GameState.dataGenerated - GameState.dataReturned);
+
+        /// <summary>Fraction of generated data returned to Earth (0 if none was generated).</summary>
+        public static float DataFraction() =>
+            GameState.dataGenerated > 0f ? Mathf.Clamp01(GameState.dataReturned / GameState.dataGenerated) : 0f;
+
+        // ---------------- Team Mode ----------------
+
+        /// <summary>Role names for the four Team Mode seats.</summary>
+        public static readonly string[] TeamRoleNames = { "MISSION PLANNER", "SPACECRAFT ENGINEER", "SCIENCE LEAD", "RESOURCE MANAGER" };
+
+        /// <summary>Goal text for each Team Mode role.</summary>
+        public static readonly string[] TeamGoalTexts =
+        {
+            "Mass at most 90% of capacity and signal delay at most 15 min.",
+            "Shielding at least 2 and spares at least 1.",
+            "At least two instruments matching the objective.",
+            "Budget left at least 15 and food level at least 2."
+        };
+
+        /// <summary>True if a Team Mode role's goal is currently met.</summary>
+        public static bool TeamGoalMet(int role)
+        {
+            switch (role)
+            {
+                case 0:
+                    int cap = Capacity();
+                    return cap > 0 && TotalMass() <= cap * Balance.TeamMassFraction &&
+                           SignalDelayMinutes(GameState.distanceMillionKm) <= Balance.TeamMaxDelayMinutes &&
+                           GameData.FindWindow(GameState.windowId) != null;
+                case 1: return GameState.shieldingLevel >= Balance.TeamMinShielding && GameState.sparesLevel >= Balance.TeamMinSpares;
+                case 2: return InstrumentsMatchingObjective() >= Balance.TeamMinMatchingInstruments;
+                default: return Rocket() != null && BudgetLeft() >= Balance.TeamMinBudgetLeft && GameState.foodLevel >= Balance.TeamMinFoodLevel;
+            }
+        }
+
+        /// <summary>Number of Team Mode goals met.</summary>
+        public static int TeamGoalsMet()
+        {
+            int n = 0;
+            for (int i = 0; i < Balance.TeamRoles; i++) if (TeamGoalMet(i)) n++;
+            return n;
+        }
 
         // ---------------- Signal ----------------
 
@@ -374,7 +466,7 @@ namespace MarsMission
             float siteScience = site != null ? site.science : 0f;
             float samples01 = Mathf.Clamp01((float)GameState.samples / Balance.MaxSamples);
             float instruments01 = Mathf.Clamp01(SumInstrumentScience() * siteScience / Balance.ScienceInstrumentDivisor);
-            float data01 = Mathf.Clamp01(DataFactor() * (GameState.dataSent ? 1f : 0f) / Balance.DataFactorMax);
+            float data01 = DataFraction();
             GameState.scoreScience = Balance.ScienceMax * (
                 Balance.ScienceSampleWeight * samples01 +
                 Balance.ScienceInstrumentWeight * instruments01 +
@@ -396,6 +488,7 @@ namespace MarsMission
             GameState.scoreResources = Balance.ResourcesMax * Mathf.Clamp01(leftover / Balance.ResourcesLeftoverTarget);
 
             GameState.scoreTotal = GameState.scoreScience + GameState.scoreSafety + GameState.scoreBudget + GameState.scoreResources;
+            if (GameState.teamMode) GameState.scoreTotal = Mathf.Min(Balance.ScoreMax, GameState.scoreTotal + Balance.TeamBonusPerGoal * TeamGoalsMet());
         }
 
         /// <summary>FULL at 75+, PARTIAL at 50-74, LOST below 50 or if the mission was lost.</summary>

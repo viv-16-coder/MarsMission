@@ -34,6 +34,7 @@ namespace MarsMission
         public float[] solarFactor;
         public float[] dataFactor;
         public float[] partsAvailable;
+        public float[] downlinkPerSend;
         public string why;
 
         /// <summary>Reads an effect array at a level, clamped to the valid range, or the fallback if the array is empty.</summary>
@@ -61,6 +62,8 @@ namespace MarsMission
         public float cost;
         public float powerDraw;
         public float science;
+        /// <summary>Data units generated each time a sample is collected with this instrument.</summary>
+        public float dataVolume;
         public string[] tags;
         public string why;
 
@@ -99,6 +102,9 @@ namespace MarsMission
         public float iceAccess;
         public float science;
         public float distanceToTargetKm;
+        /// <summary>Marker position on the landing map, 0..1 (layout value).</summary>
+        public float mapX;
+        public float mapY;
         public string text;
         public string todo;
     }

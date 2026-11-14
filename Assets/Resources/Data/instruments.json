@@ -1,14 +1,71 @@
 {
   "instruments": [
-    { "id": "drill", "name": "Drill and Core Sampler", "mass": 8, "cost": 8, "powerDraw": 6, "science": 14, "tags": ["life", "ice"],
-      "why": "Pulls rock cores from below the surface. Strong for ancient life and ice." },
-    { "id": "spec", "name": "Mineral Spectrometer", "mass": 6, "cost": 7, "powerDraw": 5, "science": 12, "tags": ["life"],
-      "why": "Reads the minerals in rock. Strong for signs of ancient life." },
-    { "id": "weather", "name": "Weather Station", "mass": 4, "cost": 4, "powerDraw": 3, "science": 6, "tags": ["weather"],
-      "why": "Measures wind, pressure and dust. Light and cheap." },
-    { "id": "radar", "name": "Ground-Penetrating Radar", "mass": 9, "cost": 9, "powerDraw": 7, "science": 13, "tags": ["ice"],
-      "why": "Sees layers under the ground. Strong for finding water ice." },
-    { "id": "cam", "name": "Mast Camera", "mass": 5, "cost": 5, "powerDraw": 4, "science": 8, "tags": ["weather", "life"],
-      "why": "Wide colour views of the site. Helps with weather and life." }
+    {
+      "id": "drill",
+      "name": "Drill and Core Sampler",
+      "mass": 8,
+      "cost": 8,
+      "powerDraw": 6,
+      "science": 14,
+      "tags": [
+        "life",
+        "ice"
+      ],
+      "why": "Pulls rock cores from below the surface. Strong for ancient life and ice.",
+      "dataVolume": 6
+    },
+    {
+      "id": "spec",
+      "name": "Mineral Spectrometer",
+      "mass": 6,
+      "cost": 7,
+      "powerDraw": 5,
+      "science": 12,
+      "tags": [
+        "life"
+      ],
+      "why": "Reads the minerals in rock. Strong for signs of ancient life.",
+      "dataVolume": 9
+    },
+    {
+      "id": "weather",
+      "name": "Weather Station",
+      "mass": 4,
+      "cost": 4,
+      "powerDraw": 3,
+      "science": 6,
+      "tags": [
+        "weather"
+      ],
+      "why": "Measures wind, pressure and dust. Light and cheap.",
+      "dataVolume": 3
+    },
+    {
+      "id": "radar",
+      "name": "Ground-Penetrating Radar",
+      "mass": 9,
+      "cost": 9,
+      "powerDraw": 7,
+      "science": 13,
+      "tags": [
+        "ice"
+      ],
+      "why": "Sees layers under the ground. Strong for finding water ice.",
+      "dataVolume": 10
+    },
+    {
+      "id": "cam",
+      "name": "Mast Camera",
+      "mass": 5,
+      "cost": 5,
+      "powerDraw": 4,
+      "science": 8,
+      "tags": [
+        "weather",
+        "life"
+      ],
+      "why": "Wide colour views of the site. Helps with weather and life.",
+      "dataVolume": 7
+    }
   ]
 }
