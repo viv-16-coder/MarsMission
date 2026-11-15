@@ -7,7 +7,8 @@ namespace MarsMission
     /// Every screen in the game. Navigation uses these ids, never screen class names, so each coder's
     /// screens compile even when another coder's screens are not on their machine yet.
     /// </summary>
-    public enum ScreenId { Title, DesignRoom, Takeoff, Transit, Strike, Landing, Descent, Base, Debrief, Sources }
+    public enum ScreenId { Title, DesignRoom, Takeoff, Transit, Strike, Landing, Descent, Base, Debrief, Sources,
+        Briefing, Verify, Ship, LanderGame, Colony, CampaignDebrief, Library }
 
     /// <summary>
     /// Base class for a screen. To add one: create a plain class (not a MonoBehaviour) deriving from GameScreen,
@@ -105,7 +106,15 @@ namespace MarsMission
                 case ScreenId.Base: return "Mars Base";
                 case ScreenId.Debrief: return "Debrief";
                 case ScreenId.Sources: return "Data and Sources";
-                default: return "Title";
+                case ScreenId.Title: return "Title";
+                case ScreenId.Briefing: return "C: Briefing";
+                case ScreenId.Verify: return "C: Build and Verify";
+                case ScreenId.Ship: return "C: Ship Transit";
+                case ScreenId.LanderGame: return "C: Thruster Landing";
+                case ScreenId.Colony: return "C: Mars Colony";
+                case ScreenId.CampaignDebrief: return "C: Debrief";
+                case ScreenId.Library: return "Mission Library";
+                default: return id.ToString();
             }
         }
 

@@ -7,6 +7,11 @@ namespace MarsMission
     /// </summary>
     public static class Balance
     {
+        /// <summary>Master switch for the Full Campaign. Quick Mission never depends on it.</summary>
+        public static readonly bool CampaignEnabled = true;
+        /// <summary>Shows the DEV button (screen jumps). Off for the submitted build; the F9 text audit still works in the Editor.</summary>
+        public static readonly bool DevMenuEnabled = false;
+
         // ---------- Design room ----------
         /// <summary>Starting budget used when rockets.json is missing or has no startingBudget.</summary>
         public const float DefaultStartingBudget = 100f;

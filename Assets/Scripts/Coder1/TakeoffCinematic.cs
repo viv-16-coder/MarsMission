@@ -64,8 +64,7 @@ namespace MarsMission
             BuildPad(world);
 
             fx = UIKit.Stretch(UIKit.Rect("FX", world));
-            ship = SceneryKit.Ship(world, ShipHeight);
-            ship.Root.anchorMin = ship.Root.anchorMax = new Vector2(0.5f, 0f);
+            BuildShip();
 
             var stage = C1Layout.Stage(root);
             BuildPorthole(stage);
@@ -191,7 +190,10 @@ namespace MarsMission
             finished = false;
 
             skyGroup.alpha = 1f;
+            if (shipClass != GameState.rocketId) BuildShip();
             ship.Root.anchoredPosition = new Vector2(0f, GroundHeight + 20f);
+            ship.Root.localEulerAngles = Vector3.zero;
+            for (int i = 0; i < flameLayers.Length; i++) if (flameLayers[i] != null) flameLayers[i].sizeDelta = new Vector2(flameLayers[i].sizeDelta.x, 0f);
             porthole.localScale = Vector3.zero;
             earth.localScale = Vector3.one;
             earth.anchoredPosition = new Vector2(0f, -EarthStartSize * 0.25f);
@@ -261,6 +263,31 @@ namespace MarsMission
             Tween.To(1f, 0f, 0.9f, Ease.InOutSine, a => countdown.SetAlpha(a));
         }
 
+        /// <summary>(Re)builds the rocket for the chosen launch vehicle, with a three-layer flame as separate children.</summary>
+        private void BuildShip()
+        {
+            if (ship != null && ship.Root != null) Object.Destroy(ship.Root.gameObject);
+            shipClass = GameState.rocketId;
+            ship = SceneryKit.Ship(world, ShipHeight);
+            ship.Root.anchorMin = ship.Root.anchorMax = new Vector2(0.5f, 0f);
+            ship.Root.SetSiblingIndex(fx.GetSiblingIndex() + 1);
+            Color[] colors = { new Color(0.75f, 0.45f, 1f, 0.35f), new Color(0.45f, 0.7f, 1f, 0.7f), new Color(1f, 1f, 1f, 0.95f) };
+            float[] widths = { 150f, 90f, 44f };
+            for (int i = 0; i < 3; i++)
+            {
+                var rt = UIKit.Rect("Flame Layer", ship.Root);
+                UIKit.Place(rt, new Vector2(0.5f, 0f), new Vector2(0f, 6f), new Vector2(widths[i], 10f));
+                rt.pivot = new Vector2(0.5f, 1f);
+                rt.SetAsFirstSibling();
+                var img = rt.gameObject.AddComponent<Image>();
+                img.sprite = ProcTex.GlowCircle; img.color = colors[i]; img.raycastTarget = false;
+                flameLayers[i] = rt;
+            }
+        }
+
+        private readonly RectTransform[] flameLayers = new RectTransform[3];
+        private string shipClass;
+
         private void Liftoff()
         {
             lifted = true;
@@ -269,7 +296,7 @@ namespace MarsMission
             Vector2 pad = PadPoint();
             Particles.Emit(ParticlePreset.Dust, fx, pad + new Vector2(-120f, 0f), 18, 160f);
             Particles.Emit(ParticlePreset.Dust, fx, pad + new Vector2(120f, 0f), 18, 20f);
-            ShakeScreen(ShakeStart, 0.5f);
+            ShakeScreen(ShakeStart * GameSettings.Motion, 0.5f);
             caption.Play("Liftoff. Leaving Earth.", UITypewriter.DefaultCharsPerSecond, false);
         }
 
@@ -277,13 +304,22 @@ namespace MarsMission
         {
             float rise = AscentHeight * Mathf.Pow(Mathf.Clamp01(t / AscentSeconds), AscentPower);
             ship.Root.anchoredPosition = new Vector2(0f, GroundHeight + 20f + rise);
+            // Gentle sway (at most 2 degrees; none under Reduce motion). Uniform scale only: the body is never stretched.
+            ship.Root.localEulerAngles = new Vector3(0f, 0f, GameSettings.ReduceMotion ? 0f : Mathf.Sin(t * 1.7f) * 2f * Mathf.Clamp01(t));
+            float[] lengths = { 520f, 380f, 240f };
+            for (int i = 0; i < flameLayers.Length; i++)
+            {
+                if (flameLayers[i] == null) continue;
+                float flicker = 0.85f + 0.15f * Mathf.PerlinNoise(time * 14f, i * 3.1f);
+                flameLayers[i].sizeDelta = new Vector2(flameLayers[i].sizeDelta.x, lengths[i] * flicker * Mathf.Clamp01(t * 3f));
+            }
             if (flame != null) flame.Position = EnginePoint();
 
             if (t < ShakeSeconds && time - lastShake >= ShakeInterval)
             {
                 lastShake = time;
                 float strength = ShakeStart * (1f - t / ShakeSeconds);
-                ShakeScreen(strength, ShakeInterval + 0.05f);
+                ShakeScreen(strength * GameSettings.Motion, ShakeInterval + 0.05f);
                 if (t < 1.5f) Particles.Emit(ParticlePreset.Dust, fx, PadPoint(), 4, 90f);
             }
 

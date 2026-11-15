@@ -449,6 +449,9 @@ namespace MarsMission
 
         public override void Tick(float dt)
         {
+            AlertManager.Supply("b.power", "Power", GameState.surfacePower / PowerCap, "Use *Recharge* before the next task.");
+            AlertManager.Supply("b.water", "Water", GameState.surfaceWater / (Balance.SurfaceWaterStart * supplyMax), "Every step uses water. Finish the key tasks first.");
+            AlertManager.Supply("b.food", "Food", GameState.surfaceFood / (Balance.SurfaceFoodStart * supplyMax), "Every step uses food. Finish the key tasks first.");
             time += dt;
             powerBar.SetValue(GameState.surfacePower, PowerCap);
             waterBar.SetValue(GameState.surfaceWater, Balance.SurfaceWaterStart * supplyMax);

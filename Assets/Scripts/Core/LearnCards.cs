@@ -17,8 +17,8 @@ namespace MarsMission
         public const string Landing = "landing";
         public const string Data = "data";
 
-        private const float PanelWidth = 980f;
-        private const float PanelHeight = 560f;
+        private const float PanelWidth = 940f;
+        private const float PanelHeight = 620f;
         private const float FadeSeconds = 0.25f;
 
         private static readonly string[] All = { Mass, Shielding, Solar, Delay, Landing, Data };
@@ -110,16 +110,17 @@ namespace MarsMission
             dim.color = Palette.WithAlpha(Palette.SpaceNavy, 0.78f);
             dim.raycastTarget = true;
 
-            var bg = UIKit.Panel(root, new Vector4(0.5f, 0.5f, 0.5f, 0.5f), Palette.WithAlpha(Palette.PanelOpaque, 0.96f), Palette.Cyan);
+            var bg = UIKit.Panel(root, new Vector4(0.5f, 0.5f, 0.5f, 0.5f), Palette.WithAlpha(Palette.PanelOpaque, 0.97f), Palette.CyanBorder);
             panel = bg.rectTransform;
             panel.sizeDelta = new Vector2(PanelWidth, PanelHeight);
 
-            pager = UIKit.Label(panel, string.Empty, Style.SmallSize, Palette.Cyan, true, TextAnchor.UpperLeft);
+            pager = UIKit.Label(panel, string.Empty, Style.SmallSize, Palette.Beige, true, TextAnchor.UpperLeft);
             UIKit.Stretch(pager.Rect, 48f, 0f, 48f, 36f);
-            title = UIKit.Label(panel, string.Empty, Style.HeadingSize, Palette.Text, true, TextAnchor.UpperLeft);
+            title = UIKit.Label(panel, string.Empty, Style.Heading2Size + 4f, Palette.Text, true, TextAnchor.UpperLeft);
             UIKit.Stretch(title.Rect, 48f, 0f, 48f, 76f);
             body = UIKit.Label(panel, string.Empty, Style.BodySize, Palette.Text, false, TextAnchor.UpperLeft);
-            UIKit.Stretch(body.Rect, 48f, 130f, 48f, 160f);
+            UIKit.Stretch(body.Rect, 48f, 130f, 48f, 150f);
+            body.AutoSize();
 
             var next = UIKit.Button(panel, "Next topic", ButtonStyle.Secondary, Next);
             UIKit.Place((RectTransform)next.transform, new Vector2(0f, 0f), new Vector2(48f, 40f), new Vector2(300f, 72f));

@@ -51,6 +51,8 @@ namespace MarsMission {
       scoreScience = 0f; scoreSafety = 0f; scoreBudget = 0f; scoreResources = 0f; scoreTotal = 0f;
       missionLost = false; lostReason = null;
       judgeMode = false;
+      CampaignState.Reset();
+      AlertManager.NewRun();
     }
 
     /// <summary>

@@ -21,7 +21,7 @@ namespace MarsMission
         public const string Sources = nameof(ScreenId.Sources);
 
         /// <summary>Every screen name, in flow order.</summary>
-        public static readonly string[] All = { Title, DesignRoom, Takeoff, Transit, Strike, Landing, Descent, Base, Debrief, Sources };
+        public static readonly string[] All = Enum.GetNames(typeof(ScreenId));
 
         /// <summary>The name for a ScreenId.</summary>
         public static string Of(ScreenId id) => id.ToString();

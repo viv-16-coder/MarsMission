@@ -84,7 +84,9 @@ namespace MarsMission
         // ---------------- Ship ----------------
 
         /// <summary>A side-view ship: hull, nose cone, window, stripe, fins and engine bell. Pivot at the bottom centre.</summary>
-        public static ShipRig Ship(Transform parent, float height)
+        public static ShipRig Ship(Transform parent, float height) => ShipPainter.Build(parent, height, GameState.rocketId);
+
+        private static ShipRig LegacyShip(Transform parent, float height)
         {
             float w = height * 0.3f;
             var root = UIKit.Rect("Ship", parent);
@@ -141,6 +143,18 @@ namespace MarsMission
                 return new AstronautRig { Root = root, Arm = null, Wave = bob };
             }
 
+            {
+                // The detailed rig: helmet with gold visor, life-support pack, chest panel, joints, gloves and boots.
+                var actor = new AstronautActor { Scale = size / 220f };
+                actor.Build(root, SuitKind.Eva, Palette.MarsOrange);
+                actor.Root.anchorMin = actor.Root.anchorMax = new Vector2(0.5f, 0f);
+                actor.Root.anchoredPosition = Vector2.zero;
+                actor.SetBootGlow(false);
+                actor.SetRim(new Color(0.6f, 0.8f, 1f));
+                root.gameObject.AddComponent<AstronautFloatDriver>().Actor = actor;
+                return new AstronautRig { Root = root, Arm = null, Wave = null };
+            }
+#pragma warning disable CS0162
             var bottom = new Vector2(0.5f, 0f);
             Rounded(root, "Backpack", HullShadow, bottom, new Vector2(-size * 0.08f, size * 0.22f), new Vector2(size * 0.42f, size * 0.38f), size * 0.06f);
             Rounded(root, "Leg L", SuitWhite, bottom, new Vector2(-size * 0.1f, 0f), new Vector2(size * 0.14f, size * 0.26f), size * 0.05f);

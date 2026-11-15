@@ -6,7 +6,8 @@ namespace MarsMission
 {
     /// <summary>
     /// Title: nebula and starfield, a large slowly rotating Mars on the right, a small Earth bottom-left,
-    /// a glowing title with a sweeping cyan underline, the three main buttons and the footer.
+    /// a softly glowing title with a sweeping warm underline, the mode buttons (Quick Mission, Full Campaign,
+    /// Campaign Showcase, Judge Mode), Settings, Sources, Library and the footer.
     /// </summary>
     public sealed class TitleScreen : GameScreen
     {
@@ -15,7 +16,13 @@ namespace MarsMission
         private const float EarthDiameter = 150f;
         private const float EarthSpin = 0.02f;
         private const float TitleBlockX = 150f;
-        private const float TitleBlockY = 200f;
+        private const float TitleBlockY = 260f;
+        private const float MainButtonWidth = 520f;
+        private const float MainButtonHeight = 68f;
+        private const float MainButtonGap = 12f;
+        private const float FirstButtonY = 100f;
+        private const float SmallRowHeight = 52f;
+        private const float SettingsRowHeight = 48f;
         private const float TitleWidth = 1150f;
         private const float UnderlineWidth = 780f;
         private const float UnderlineSweepWidth = 180f;
@@ -34,9 +41,9 @@ namespace MarsMission
         private RectTransform underlineSweep;
         private RectTransform mars;
         private Vector2 marsRest;
-        private readonly RectTransform[] buttons = new RectTransform[3];
-        private readonly CanvasGroup[] buttonGroups = new CanvasGroup[3];
-        private readonly Vector2[] buttonRest = new Vector2[3];
+        private readonly System.Collections.Generic.List<RectTransform> buttons = new System.Collections.Generic.List<RectTransform>();
+        private readonly System.Collections.Generic.List<CanvasGroup> buttonGroups = new System.Collections.Generic.List<CanvasGroup>();
+        private readonly System.Collections.Generic.List<Vector2> buttonRest = new System.Collections.Generic.List<Vector2>();
         private RectTransform moteLayer;
         private KitButton difficultyButton;
         private KitButton teamButton;
@@ -74,7 +81,7 @@ namespace MarsMission
             UIKit.Place(glowRt, new Vector2(0f, 1f), new Vector2(-120f, 80f), new Vector2(1100f, 300f));
             titleGlow = glowRt.gameObject.AddComponent<Image>();
             titleGlow.sprite = ProcTex.GlowCircle;
-            titleGlow.color = Palette.WithAlpha(Palette.Cyan, 0.16f);
+            titleGlow.color = Palette.WithAlpha(Palette.MarsOrange, 0.12f);
             titleGlow.raycastTarget = false;
 
             var title = UIKit.Label(titleBlock, GameData.Text("title.name"), Style.TitleSize, Palette.Text, true, TextAnchor.UpperLeft);
@@ -83,7 +90,7 @@ namespace MarsMission
             var underline = UIKit.Rect("Underline", titleBlock);
             UIKit.Place(underline, new Vector2(0f, 1f), new Vector2(0f, -100f), new Vector2(UnderlineWidth, 2f));
             var line = underline.gameObject.AddComponent<Image>();
-            line.color = Palette.WithAlpha(Palette.Cyan, 0.25f);
+            line.color = Palette.WithAlpha(Palette.Sand, 0.3f);
             line.raycastTarget = false;
             underline.gameObject.AddComponent<RectMask2D>();
 
@@ -93,39 +100,66 @@ namespace MarsMission
             underlineSweep.pivot = new Vector2(0f, 0.5f);
             underlineSweep.sizeDelta = new Vector2(UnderlineSweepWidth, 0f);
             var sweep = underlineSweep.gameObject.AddComponent<Image>();
-            sweep.color = Palette.Cyan;
+            sweep.color = Palette.MarsOrange;
             sweep.raycastTarget = false;
 
             var tagline = UIKit.Label(titleBlock, GameData.Text("title.tagline"), Style.BodySize, Palette.MutedText, false, TextAnchor.UpperLeft);
-            UIKit.Place(tagline.Rect, new Vector2(0f, 1f), new Vector2(0f, -124f), new Vector2(760f, 140f));
+            UIKit.Place(tagline.Rect, new Vector2(0f, 1f), new Vector2(0f, -124f), new Vector2(800f, 170f));
         }
 
         private void BuildButtons(RectTransform root)
         {
-            string[] keys = { "title.start", "title.judge", "title.sources" };
-            ButtonStyle[] styles = { ButtonStyle.Primary, ButtonStyle.Secondary, ButtonStyle.Secondary };
-            System.Action[] actions = { StartMission, StartJudgeMode, OpenSources };
-            for (int i = 0; i < buttons.Length; i++)
+            buttons.Clear(); buttonGroups.Clear(); buttonRest.Clear();
+            float y = FirstButtonY;
+            AddMain(root, "title.start", ButtonStyle.Secondary, StartMission, ref y);
+            if (Balance.CampaignEnabled)
             {
-                var b = UIKit.Button(root, GameData.Text(keys[i]), styles[i], actions[i]);
-                var rt = (RectTransform)b.transform;
-                UIKit.Place(rt, new Vector2(0f, 0.5f), new Vector2(TitleBlockX, -40f - i * (Style.ButtonHeight + Style.Spacing)),
-                    new Vector2(Style.ButtonWidth, Style.ButtonHeight));
-                buttons[i] = rt;
-                buttonGroups[i] = b.GetComponent<CanvasGroup>();
-                buttonRest[i] = rt.anchoredPosition;
+                AddMain(root, "title.campaign", ButtonStyle.Primary, CampaignState.StartCampaign, ref y);
+                AddMain(root, "title.showcase", ButtonStyle.Secondary, CampaignState.StartShowcase, ref y);
             }
+            AddMain(root, "title.judge", ButtonStyle.Secondary, StartJudgeMode, ref y);
 
-            float settingsY = -40f - buttons.Length * (Style.ButtonHeight + Style.Spacing) + 8f;
-            float half = (Style.ButtonWidth - Style.Spacing) * 0.5f;
-            difficultyButton = UIKit.Button(root, string.Empty, ButtonStyle.Ghost, CycleDifficulty);
-            UIKit.Place((RectTransform)difficultyButton.transform, new Vector2(0f, 0.5f), new Vector2(TitleBlockX, settingsY), new Vector2(half, 56f));
-            difficultyButton.Label.Size = 18f;
+            // A row of three smaller buttons: Settings, Data and Sources, Mission Library.
+            float rowY = y + (MainButtonHeight - SmallRowHeight) * 0.5f - 4f;
+            float gap = MainButtonGap;
+            float settingsW = 140f, libraryW = 150f;
+            float sourcesW = MainButtonWidth - settingsW - libraryW - gap * 2f;
+            AddSmall(root, "title.settings", SettingsPanel.Open, TitleBlockX, rowY, settingsW, SmallRowHeight);
+            AddSmall(root, "title.sources", OpenSources, TitleBlockX + settingsW + gap, rowY, sourcesW, SmallRowHeight);
+            var library = AddSmall(root, "title.library", OpenLibrary, TitleBlockX + settingsW + sourcesW + gap * 2f, rowY, libraryW, SmallRowHeight);
+            UIKit.Tooltip(library.gameObject, "Mission Library: real missions and the facts used in the game.");
+
+            float settingsY = rowY - SmallRowHeight * 0.5f - gap - SettingsRowHeight * 0.5f;
+            float half = (MainButtonWidth - gap) * 0.5f;
+            difficultyButton = AddSmall(root, null, CycleDifficulty, TitleBlockX, settingsY, half, SettingsRowHeight);
+            difficultyButton.Label.Color = Palette.MutedText;
             UIKit.Tooltip(difficultyButton.gameObject, "Easy: budget 120, slower leak, no dust storm. Normal: budget 100. Hard: budget 85, faster leak, earlier and stronger dust storm.");
-            teamButton = UIKit.Button(root, string.Empty, ButtonStyle.Ghost, ToggleTeam);
-            UIKit.Place((RectTransform)teamButton.transform, new Vector2(0f, 0.5f), new Vector2(TitleBlockX + half + Style.Spacing, settingsY), new Vector2(half, 56f));
-            teamButton.Label.Size = 18f;
+            teamButton = AddSmall(root, null, ToggleTeam, TitleBlockX + half + gap, settingsY, half, SettingsRowHeight);
             UIKit.Tooltip(teamButton.gameObject, "Up to four players share one ship. Each role has its own goal; every goal met adds 2.5 points.");
+
+            var hint = UIKit.Label(root, GameData.Text("title.hint"), Style.MinSize, Palette.MutedText, false, TextAnchor.MiddleLeft);
+            UIKit.Place(hint.Rect, new Vector2(0f, 0.5f), new Vector2(TitleBlockX, settingsY - SettingsRowHeight * 0.5f - 22f), new Vector2(MainButtonWidth + 200f, 28f));
+        }
+
+        private void AddMain(RectTransform root, string key, ButtonStyle style, System.Action action, ref float y)
+        {
+            var b = UIKit.Button(root, GameData.Text(key), style, action);
+            b.Label.Size = 22f;
+            var rt = (RectTransform)b.transform;
+            UIKit.Place(rt, new Vector2(0f, 0.5f), new Vector2(TitleBlockX, y), new Vector2(MainButtonWidth, MainButtonHeight));
+            buttons.Add(rt);
+            buttonGroups.Add(b.GetComponent<CanvasGroup>());
+            buttonRest.Add(rt.anchoredPosition);
+            y -= MainButtonHeight + MainButtonGap;
+        }
+
+        private static KitButton AddSmall(RectTransform root, string key, System.Action action, float x, float y, float width, float height)
+        {
+            var b = UIKit.Button(root, key != null ? GameData.Text(key) : string.Empty, ButtonStyle.Ghost, action);
+            UIKit.Place((RectTransform)b.transform, new Vector2(0f, 0.5f), new Vector2(x, y), new Vector2(width, height));
+            b.Label.Size = Style.MinSize;
+            UIKit.Stretch(b.Label.Rect, 8f, 4f, 8f, 4f);
+            return b;
         }
 
         public override void OnShow()
@@ -142,7 +176,7 @@ namespace MarsMission
             // Intro: title fades in, buttons slide in one after another.
             titleGroup.alpha = 0f;
             Tween.To(0f, 1f, IntroSeconds, Ease.OutCubic, a => titleGroup.alpha = a);
-            for (int i = 0; i < buttons.Length; i++)
+            for (int i = 0; i < buttons.Count; i++)
             {
                 int index = i;
                 buttonGroups[index].alpha = 0f;
@@ -196,6 +230,11 @@ namespace MarsMission
             Go(ScreenId.Sources);
         }
 
+        private static void OpenLibrary()
+        {
+            if (ScreenManager.Instance != null) ScreenManager.Instance.Show(ScreenId.Library);
+        }
+
         private void CycleDifficulty()
         {
             GameState.difficulty = (GameRules.Difficulty() + 1) % Balance.DifficultyNames.Length;
@@ -212,8 +251,8 @@ namespace MarsMission
         {
             int d = GameRules.Difficulty();
             difficultyButton.Text = "Difficulty: " + Balance.DifficultyNames[d];
-            teamButton.Text = GameState.teamMode ? "Team Mode: ON (4 roles)" : "Team Mode: off";
-            teamButton.Label.Color = GameState.teamMode ? Palette.Cyan : Palette.MutedText;
+            teamButton.Text = GameState.teamMode ? "Team Mode: ON" : "Team Mode: off";
+            teamButton.Label.Color = GameState.teamMode ? Palette.Sand : Palette.MutedText;
         }
     }
 }

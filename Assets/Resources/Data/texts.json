@@ -6,11 +6,19 @@
     },
     {
       "key": "title.tagline",
-      "text": "Design a Mars mission under a budget and mass limit, launch it, survive a hull breach, choose where to land, do the science, and see how every choice shaped the result."
+      "text": "Design a Mars mission under a *budget* and *mass limit*, launch it, survive a hull breach, choose where to land, do the science, and see how *every choice* shaped the result."
     },
     {
       "key": "title.start",
-      "text": "Start Mission"
+      "text": "Quick Mission (about 5 min)"
+    },
+    {
+      "key": "title.campaign",
+      "text": "Full Campaign (40+ min)"
+    },
+    {
+      "key": "title.showcase",
+      "text": "Campaign Showcase (about 5 min)"
     },
     {
       "key": "title.judge",
@@ -21,28 +29,40 @@
       "text": "Data and Sources"
     },
     {
+      "key": "title.settings",
+      "text": "Settings"
+    },
+    {
+      "key": "title.library",
+      "text": "Library"
+    },
+    {
+      "key": "title.hint",
+      "text": "Click anywhere to enable keyboard and sound."
+    },
+    {
       "key": "title.footer",
-      "text": "Built for NASA Space Apps Challenge 2026."
+      "text": "Built for NASA Space Apps 2026."
     },
     {
       "key": "design.welcome",
-      "text": "MISSION CONTROL: Welcome to the Design Room. You have a budget, a mass limit and one rocket. Every gain has a cost."
+      "text": "MISSION CONTROL: Welcome to the Design Room. You have a budget, a mass limit and one rocket. *Every gain has a cost.*"
     },
     {
       "key": "advisor.power",
-      "text": "More panels, more mass. Instruments draw power on Mars."
+      "text": "More panels, more *mass*. Instruments draw power on Mars."
     },
     {
       "key": "advisor.comms",
-      "text": "Signals take minutes to reach Mars. Plan ahead."
+      "text": "Signals take *minutes* to reach Mars. Plan *ahead*."
     },
     {
       "key": "advisor.flight",
-      "text": "A heavier ship needs a bigger rocket and leaves less budget."
+      "text": "Heavy ship: bigger rocket, less *budget*. Every kilogram has a price."
     },
     {
       "key": "advisor.science",
-      "text": "Match your instruments to your objective."
+      "text": "Match instruments to your *objective*. A good match scores more science."
     },
     {
       "key": "transit.leaving",
@@ -62,7 +82,7 @@
     },
     {
       "key": "strike.search",
-      "text": "Search the ship for repair parts and seal the hull."
+      "text": "Search the ship for *repair parts* and seal the hull."
     },
     {
       "key": "strike.sealed",
@@ -70,7 +90,7 @@
     },
     {
       "key": "strike.partial",
-      "text": "Leak slowed, not stopped. Oxygen will keep falling."
+      "text": "Leak *slowed*, not stopped. Oxygen will keep falling."
     },
     {
       "key": "strike.lostReason",
@@ -78,7 +98,7 @@
     },
     {
       "key": "landing.choose",
-      "text": "Choose your landing site. Closer targets save driving. Rougher ground raises risk."
+      "text": "Choose your landing site. *Closer* targets save driving. *Rougher* ground raises risk."
     },
     {
       "key": "descent.sequence",
@@ -90,7 +110,7 @@
     },
     {
       "key": "base.dustStorm",
-      "text": "Dust storm. Solar output is down."
+      "text": "Dust storm. Solar output is *down*."
     },
     {
       "key": "base.transmitting",
@@ -102,7 +122,7 @@
     },
     {
       "key": "ending.partial",
-      "text": "You reached Mars and returned useful data, but your margins were thin. Mission Control's review notes: 'Good science, tight resources. Next time, plan more spare capacity.'"
+      "text": "You reached Mars and returned useful data, but your margins were *thin*. Mission Control's review notes: 'Good science, tight resources. Next time, plan more *spare capacity*.'"
     },
     {
       "key": "ending.lost",
@@ -137,12 +157,8 @@
       "text": "Your antenna returned {more or less} data."
     },
     {
-      "key": "sources.ai",
-      "text": "AI-use disclosure: this game was built with AI **assistance** (Claude Code)\"."
-    },
-    {
       "key": "sources.balance",
-      "text": "Landing-site values other than Jezero's coordinates, launch-window distances and all part numbers are game-balance values, not measured data."
+      "text": "These numbers are *game balance*, tuned for play. They are not measured data."
     },
     {
       "key": "learn.mass.title",
@@ -150,7 +166,7 @@
     },
     {
       "key": "learn.mass.body",
-      "text": "A rocket must carry the fuel that lifts its payload, and then more fuel to lift that fuel. This is the rocket equation: every extra kilogram on the spacecraft costs many kilograms of rocket. That is why each launch vehicle has a hard payload capacity, and why engineers fight for every gram."
+      "text": "A rocket must carry the fuel that lifts its payload, and then more fuel to lift that fuel. This is the *rocket equation*: every extra kilogram on the spacecraft costs many kilograms of rocket. That is why each launch vehicle has a hard *payload capacity*, and why engineers fight for every gram."
     },
     {
       "key": "learn.shielding.title",
@@ -158,7 +174,7 @@
     },
     {
       "key": "learn.shielding.body",
-      "text": "Space is full of tiny, very fast micrometeoroids. Thicker shielding makes a hit less damaging, but shielding is heavy, and mass is the scarcest thing on a rocket. Engineers must choose how much risk to accept: more protection, more spare parts, or more science."
+      "text": "Space is full of tiny, very fast *micrometeoroids*. Thicker shielding makes a hit less damaging, but shielding is heavy, and mass is the scarcest thing on a rocket. Engineers must choose how much *risk* to accept: more protection, more spare parts, or more science."
     },
     {
       "key": "learn.solar.title",
@@ -166,7 +182,7 @@
     },
     {
       "key": "learn.solar.body",
-      "text": "Sunlight spreads out as it travels. Mars is 1.52 times farther from the Sun than Earth, so it gets about 43 percent of Earth's sunlight (1 / 1.52 squared). The same solar panel makes less than half the power on Mars, and a dust storm cuts it further. Power is always a budget."
+      "text": "Sunlight spreads out as it travels. Mars is <b>1.52</b> times farther from the Sun than Earth, so it gets about <b>43 percent</b> of Earth's sunlight (1 / 1.52 squared). The same solar panel makes *less than half* the power on Mars, and a dust storm cuts it further. Power is always a *budget*."
     },
     {
       "key": "learn.delay.title",
@@ -174,7 +190,7 @@
     },
     {
       "key": "learn.delay.body",
-      "text": "Radio travels at the speed of light, 299,792 km every second, but Mars is 55.7 to 401.3 million km away. A message takes about 3 to 22 minutes one way. Nobody can steer a Mars mission live from Earth: crews and rovers must plan ahead and act on their own."
+      "text": "Radio travels at the speed of light, <b>299,792 km</b> every second, but Mars is 55.7 to 401.3 million km away. A message takes about <b>3 to 22 minutes</b> one way. Nobody can steer a Mars mission *live* from Earth: crews and rovers must plan ahead and act *on their own*."
     },
     {
       "key": "learn.landing.title",
@@ -182,7 +198,7 @@
     },
     {
       "key": "learn.landing.body",
-      "text": "A lander needs flat, clear ground. On a steep slope it can tip; on a rock it can be damaged. JPL guidance mentions slope limits near 3 degrees and rock cover near 10 percent. But the best science is often in rough places, so planners weigh engineering limits against science merit."
+      "text": "A lander needs *flat, clear* ground. On a steep slope it can tip; on a rock it can be damaged. JPL guidance mentions slope limits near <b>3 degrees</b> and rock cover near <b>10 percent</b>. But the best science is often in rough places, so planners weigh *engineering limits* against science merit."
     },
     {
       "key": "learn.data.title",
@@ -190,7 +206,7 @@
     },
     {
       "key": "learn.data.body",
-      "text": "Instruments create data faster than a spacecraft can send it home. The antenna's downlink sets how much reaches Earth in each pass. A powerful instrument with a small antenna leaves discoveries stuck on Mars, so science and communications must be designed together."
+      "text": "Instruments create data faster than a spacecraft can send it home. The antenna's *downlink* sets how much reaches Earth in each pass. A powerful instrument with a small antenna leaves discoveries stuck on Mars, so science and communications must be designed *together*."
     },
     {
       "key": "base.reply",
@@ -202,11 +218,19 @@
     },
     {
       "key": "team.negotiate",
-      "text": "TEAM MODE: your goals pull in different directions. Talk, trade and agree before you launch."
+      "text": "TEAM MODE: your goals pull in *different directions*. Talk, trade and agree before you launch."
     },
     {
       "key": "sources.brief",
       "text": "How this game meets the challenge: define an objective first; design the spacecraft and instruments; pick a launch vehicle and check mass against capacity; choose a launch window and transfer speed; manage six resources (mass, power, budget, data, communications, time); survive random events (hull strike, dust storm); then read a debrief that explains why the mission succeeded or failed. Difficulty levels and Team Mode with four roles are on the title screen."
+    },
+    {
+      "key": "sources.balanceList",
+      "text": "Quick Mission: rocket capacities and costs; part masses and effects; instrument values; launch-window distances (80, 150, 250 million km); transfer days (240, 210, 170); the Equatorial Plain and High-Latitude Ice sites; Jezero's slope, rock, sunlight, ice and science numbers.\n\nCampaign: weather multipliers, storm durations and forecast confidence; the crop table (growth, water, energy, yield); ice extraction, purification and recycling rates; upgrade and building costs; colony consumption per crew per sol; starting stores; every thruster-landing number except gravity (3.71 m/s2), including thrust, fuel burn, wind push and touchdown limits; all scoring weights."
+    },
+    {
+      "key": "sources.credits",
+      "text": "Font: JetBrains Mono, SIL Open Font License 1.1 (licence file ships with the game in Resources/Fonts).\n\nNo NASA logos, patches or wordmarks are used. The game never calls live web services; all values are stored with the game. All art and sound are generated in code."
     }
   ],
   "sources": [
@@ -245,6 +269,38 @@
     {
       "title": "Weight on Mars (our calculation)",
       "detail": "Weight on Mars = weight x 3.71 / 9.81."
+    },
+    {
+      "title": "Mars winds (JPL, Mars at a glance)",
+      "detail": "Surface winds of roughly 0 to 10 m/s, with gusts above 100 km/h. The air is very thin, so the real force of the wind is weak."
+    },
+    {
+      "title": "Mars temperature (NASA Mars poster)",
+      "detail": "Average temperature about -81 F (about -63 C)."
+    },
+    {
+      "title": "Jump height on Mars (our calculation)",
+      "detail": "Jump height scales as 9.81 / 3.71, about 2.6 times higher than on Earth."
+    },
+    {
+      "title": "NASA webinar, 26 March 2025",
+      "detail": "\"Design and Develop Science Missions\": four mission segments (launch, space, ground, user); the six-step process; the Concept of Operations; BioNutrients; \"begin with the end in mind\". Example missions are quoted per NASA webinar slide."
+    },
+    {
+      "title": "NASA Science: PUNCH",
+      "detail": "Four suitcase-sized satellites in low Earth orbit, launched 11 March 2025, studying the Sun's corona and solar wind in 3D with polarised light."
+    },
+    {
+      "title": "NASA ConOps outline and SE Handbook",
+      "detail": "NASA Appendix S (Concept of Operations annotated outline) and the Systems Engineering Handbook SP-2016-6105 Rev 2: structure and terms for the debrief report and process stepper."
+    },
+    {
+      "title": "NASA Glenn COMPASS Lab",
+      "detail": "Conducts rapid conceptual spacecraft designs for NASA, industry and the science community."
+    },
+    {
+      "title": "NASA mission-viz (inspiration only)",
+      "detail": "github.com/nasa/mission-viz: web-based mission visualisations. Used as inspiration only; no code was copied."
     }
   ]
 }

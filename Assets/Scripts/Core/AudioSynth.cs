@@ -68,8 +68,12 @@ namespace MarsMission
             for (int i = 0; i < values.Length; i++) clips[(int)values[i]] = Generate(values[i]);
             ambientClip = MakeClip("AmbientDrone", AmbientSeconds, AmbientSample);
             ambient.clip = ambientClip;
-            AudioListener.volume = muted ? 0f : 1f;
+            ApplyVolume();
+            GameSettings.Changed += ApplyVolume;
         }
+
+        /// <summary>Applies mute and the Settings volume to everything that plays.</summary>
+        public static void ApplyVolume() => AudioListener.volume = muted ? 0f : GameSettings.Volume;
 
         /// <summary>Plays a one-shot sound (ignored until the first click, or if not initialised).</summary>
         public static void Play(Sfx sfx, float volume = 1f, float pitch = 1f)
@@ -116,7 +120,7 @@ namespace MarsMission
         public static void SetMuted(bool value)
         {
             muted = value;
-            AudioListener.volume = muted ? 0f : 1f;
+            ApplyVolume();
             MuteChanged?.Invoke(muted);
         }
 

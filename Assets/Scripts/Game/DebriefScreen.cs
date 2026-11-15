@@ -55,8 +55,8 @@ namespace MarsMission
             resourcesBar = ScoreBar(card, "RESOURCES LEFT", 326f);
             var totalCaption = UIKit.Label(card, "TOTAL SCORE", Style.SmallSize, Palette.MutedText, true, TextAnchor.UpperLeft);
             C1Layout.TopLeft(totalCaption.Rect, 30f, 430f, 300f, 28f);
-            totalLabel = UIKit.Label(card, "0", 110f, Palette.Text, true, TextAnchor.UpperLeft);
-            C1Layout.TopLeft(totalLabel.Rect, 30f, 452f, 520f, 130f);
+            totalLabel = UIKit.Label(card, "0", 96f, Palette.Text, true, TextAnchor.UpperLeft);
+            C1Layout.TopLeft(totalLabel.Rect, 30f, 462f, 520f, 132f);
             teamLabel = UIKit.Label(card, string.Empty, 18f, Palette.Cyan, false, TextAnchor.UpperLeft);
             C1Layout.TopLeft(teamLabel.Rect, 30f, 596f, 520f, 120f);
 
@@ -70,7 +70,8 @@ namespace MarsMission
             C1Layout.TopLeft(causes.Rect, 30f, 296f, 560f, 180f);
             C1Layout.Caption(mid, "LESSONS TO KEEP", Style.Padding + 10f, 486f);
             lessons = UIKit.Label(mid, string.Empty, 19f, Palette.Amber, false, TextAnchor.UpperLeft);
-            C1Layout.TopLeft(lessons.Rect, 30f, 520f, 560f, 200f);
+            C1Layout.TopLeft(lessons.Rect, 30f, 522f, 560f, 186f);
+            lessons.AutoSize();
 
             // Right: mission report and Perseverance card.
             var right = C1Layout.Glass(stage, 1280f, 150f, 1880f, 640f).rectTransform;
@@ -244,24 +245,24 @@ namespace MarsMission
             var objective = GameData.FindObjective(GameState.objectiveId);
             var rocket = GameRules.Rocket();
             var window = GameData.FindWindow(GameState.windowId);
-            sb.Append("<color=#38E1FF>Objective:</color> ").Append(objective != null ? objective.name : "none").Append('\n');
-            sb.Append("<color=#38E1FF>Rocket:</color> ").Append(rocket != null ? rocket.name : "none")
+            sb.Append("<color=#5BC8E8>Objective:</color> ").Append(objective != null ? objective.name : "none").Append('\n');
+            sb.Append("<color=#5BC8E8>Rocket:</color> ").Append(rocket != null ? rocket.name : "none")
                 .Append(", mass ").Append(GameState.massUsed.ToString("0")).Append(" of ").Append(GameState.capacity)
                 .Append(", budget left ").Append(GameState.budgetLeft.ToString("0")).Append('\n');
-            sb.Append("<color=#38E1FF>Shielding ").Append(GameState.shieldingLevel).Append(":</color> breach x")
+            sb.Append("<color=#5BC8E8>Shielding ").Append(GameState.shieldingLevel).Append(":</color> breach x")
                 .Append(GameState.breachMultiplier.ToString("0.00")).Append(", ").Append(GameState.partsNeeded).Append(" parts to seal\n");
-            sb.Append("<color=#38E1FF>Spares ").Append(GameState.sparesLevel).Append(":</color> ").Append(GameState.partsAvailable)
+            sb.Append("<color=#5BC8E8>Spares ").Append(GameState.sparesLevel).Append(":</color> ").Append(GameState.partsAvailable)
                 .Append(" parts on board, ").Append(GameState.partsPlaced).Append(" welded in ")
                 .Append(GameState.strikeSeconds.ToString("0")).Append(" s, lowest oxygen ").Append(GameState.minOxygen.ToString("0")).Append("%\n");
-            sb.Append("<color=#38E1FF>Fuel ").Append(GameState.fuelLevel).Append(":</color> ")
+            sb.Append("<color=#5BC8E8>Fuel ").Append(GameState.fuelLevel).Append(":</color> ")
                 .Append(GameState.coasted ? "ran dry, coasted at half speed" : "lasted the journey")
                 .Append(" (").Append(GameState.transitDays.ToString("0")).Append(" days, simplified)\n");
-            sb.Append("<color=#38E1FF>Solar ").Append(GameState.solarLevel).Append(":</color> x")
+            sb.Append("<color=#5BC8E8>Solar ").Append(GameState.solarLevel).Append(":</color> x")
                 .Append(GameRules.SolarFactor().ToString("0.0")).Append(" recharge on Mars\n");
-            sb.Append("<color=#38E1FF>Antenna ").Append(GameState.antennaLevel).Append(":</color> ")
+            sb.Append("<color=#5BC8E8>Antenna ").Append(GameState.antennaLevel).Append(":</color> ")
                 .Append(GameRules.DownlinkPerSend().ToString("0")).Append(" data per send, ")
                 .Append(GameState.dataReturned.ToString("0")).Append(" of ").Append(GameState.dataGenerated.ToString("0")).Append(" returned\n");
-            sb.Append("<color=#38E1FF>Instruments:</color> ");
+            sb.Append("<color=#5BC8E8>Instruments:</color> ");
             var ids = GameState.instrumentIds;
             if (ids.Count == 0) sb.Append("none");
             for (int i = 0; i < ids.Count; i++)
@@ -271,17 +272,17 @@ namespace MarsMission
                 sb.Append(inst != null ? inst.name : ids[i]);
             }
             sb.Append(" (").Append(GameRules.InstrumentsMatchingObjective()).Append(" match the objective)\n");
-            sb.Append("<color=#38E1FF>Window:</color> ").Append(window != null ? window.name : "none").Append(", ")
+            sb.Append("<color=#5BC8E8>Window:</color> ").Append(window != null ? window.name : "none").Append(", ")
                 .Append(GameState.distanceMillionKm.ToString("0")).Append(" million km, delay ")
                 .Append(GameRules.SignalDelayMinutes(GameState.distanceMillionKm).ToString("0.0")).Append(" min\n");
             if (!string.IsNullOrEmpty(GameState.siteName))
             {
-                sb.Append("<color=#38E1FF>Site:</color> ").Append(GameState.siteName).Append(", landing risk ")
+                sb.Append("<color=#5BC8E8>Site:</color> ").Append(GameState.siteName).Append(", landing risk ")
                     .Append(Mathf.RoundToInt(GameState.landingRisk * 100f)).Append("%\n");
-                sb.Append("<color=#38E1FF>Base:</color> ").Append(GameState.samples).Append(" samples by Sol ")
+                sb.Append("<color=#5BC8E8>Base:</color> ").Append(GameState.samples).Append(" samples by Sol ")
                     .Append(GameRules.SolForStep(GameState.step)).Append(GameState.stormSeen ? ", survived a dust storm" : string.Empty).Append('\n');
             }
-            sb.Append("<color=#38E1FF>Difficulty:</color> ").Append(Balance.DifficultyNames[GameRules.Difficulty()]);
+            sb.Append("<color=#5BC8E8>Difficulty:</color> ").Append(Balance.DifficultyNames[GameRules.Difficulty()]);
             return sb.ToString();
         }
 

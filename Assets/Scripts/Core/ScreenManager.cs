@@ -104,6 +104,7 @@ namespace MarsMission
         /// <summary>Fades to a screen. Shows a placeholder (with a warning) if that screen is not built yet.</summary>
         public void Show(ScreenId id)
         {
+            id = CampaignState.Route(id);
             var next = Resolve(id);
             if (transitioning) { pending = next; return; }
             StartTransition(next);
@@ -215,7 +216,7 @@ namespace MarsMission
         private void Update()
         {
             if (current == null || !current.IsBuilt) return;
-            try { current.Tick(Time.unscaledDeltaTime); }
+            try { current.Tick(Time.unscaledDeltaTime); InputShim.EndFrame(); }
             catch (Exception e) { Debug.LogException(e); }
         }
 

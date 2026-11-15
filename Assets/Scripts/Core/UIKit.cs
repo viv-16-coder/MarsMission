@@ -35,7 +35,12 @@ namespace MarsMission
         public string Text
         {
             get => tmp != null ? tmp.text : legacy.text;
-            set { if (tmp != null) tmp.text = value; else legacy.text = value; }
+            set
+            {
+                value = UIKit.Rich(value);
+                if (tmp != null) { tmp.maxVisibleCharacters = AllCharacters; tmp.text = value; }
+                else legacy.text = value;
+            }
         }
 
         public Color Color
@@ -44,10 +49,62 @@ namespace MarsMission
             set => Graphic.color = value;
         }
 
+        private const int AllCharacters = 99999;
+        private float baseSize;
+
+        /// <summary>
+        /// Design size on the 1920x1080 stage. The rendered size is scaled by the Large text setting and never
+        /// drops below <see cref="Style.MinSize"/>.
+        /// </summary>
         public float Size
         {
-            get => tmp != null ? tmp.fontSize : legacy.fontSize;
-            set { if (tmp != null) tmp.fontSize = value; else legacy.fontSize = Mathf.RoundToInt(value); }
+            get => baseSize > 0f ? baseSize : (tmp != null ? tmp.fontSize : legacy.fontSize);
+            set
+            {
+                baseSize = value;
+                float rendered = Mathf.Max(Style.MinSize, value * GameSettings.TextScale);
+                if (tmp != null) tmp.fontSize = rendered; else legacy.fontSize = Mathf.RoundToInt(rendered);
+            }
+        }
+
+        /// <summary>The size actually drawn (after Large text and the minimum).</summary>
+        public float RenderedSize => tmp != null ? tmp.fontSize : legacy.fontSize;
+
+        /// <summary>True when this label is TextMeshPro (supports revealing characters without re-layout).</summary>
+        public bool IsTmp => tmp != null;
+
+        /// <summary>Number of visible characters in the current text (rich-text tags excluded).</summary>
+        public int CharacterCount
+        {
+            get
+            {
+                if (tmp == null) return legacy.text != null ? legacy.text.Length : 0;
+                tmp.ForceMeshUpdate();
+                return tmp.textInfo != null ? tmp.textInfo.characterCount : 0;
+            }
+        }
+
+        /// <summary>Shows only the first n characters without changing the layout (TextMeshPro only).</summary>
+        public void SetVisibleCharacters(int n)
+        {
+            if (tmp != null) tmp.maxVisibleCharacters = n;
+        }
+
+        /// <summary>Lets the text shrink (never below the minimum size) to fit its rectangle.</summary>
+        public void AutoSize(float min = Style.MinSize)
+        {
+            if (tmp != null)
+            {
+                tmp.fontSizeMax = tmp.fontSize;
+                tmp.fontSizeMin = Mathf.Min(min, tmp.fontSize);
+                tmp.enableAutoSizing = true;
+            }
+            else
+            {
+                legacy.resizeTextMaxSize = legacy.fontSize;
+                legacy.resizeTextMinSize = Mathf.RoundToInt(Mathf.Min(min, legacy.fontSize));
+                legacy.resizeTextForBestFit = true;
+            }
         }
 
         public bool Bold
@@ -104,6 +161,10 @@ namespace MarsMission
         private static UITooltip tooltipOwner;
         private static Font legacyFont;
         private static int tmpState; // 0 unknown, 1 available, 2 missing
+        private const string FontFolder = "Fonts/JetBrainsMono-";
+        private static Font gameFont;
+        private static TMP_FontAsset gameFontAsset;
+        private static int gameFontState; // 0 unknown, 1 ready, 2 unavailable
 
         /// <summary>Resets cached state (used when entering Play mode without a domain reload).</summary>
         public static void ResetStatics()
@@ -111,6 +172,7 @@ namespace MarsMission
             toastLayer = null; tooltipLayer = null; activeToast = null;
             tooltipPanel = null; tooltipLabel = null; tooltipOwner = null;
             legacyFont = null; tmpState = 0;
+            gameFont = null; gameFontAsset = null; gameFontState = 0;
         }
 
         /// <summary>Tells the kit where to put toasts and tooltips. Called once by Bootstrap.</summary>
@@ -118,6 +180,37 @@ namespace MarsMission
         {
             toastLayer = toasts;
             tooltipLayer = tooltips;
+        }
+
+        // ---------------- Emphasis markup ----------------
+
+        private const string EmOpen = "<i><color=#D9A877>";
+        private const string EmClose = "</color></i>";
+
+        /// <summary>Wraps a word as calm italic emphasis (desert sand).</summary>
+        public static string Em(string word) => EmOpen + word + EmClose;
+
+        /// <summary>Converts *word* markup into italic plus accent colour. Text without a pair of asterisks is returned unchanged.</summary>
+        public static string Rich(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            int first = text.IndexOf('*');
+            if (first < 0 || text.IndexOf('*', first + 1) < 0) return text;
+            var sb = new System.Text.StringBuilder(text.Length + 48);
+            int i = 0;
+            while (i < text.Length)
+            {
+                int open = text.IndexOf('*', i);
+                int close = open >= 0 ? text.IndexOf('*', open + 1) : -1;
+                if (open < 0 || close < 0 || close == open + 1 || text.IndexOf('\n', open, close - open) >= 0)
+                {
+                    sb.Append(text, i, text.Length - i);
+                    break;
+                }
+                sb.Append(text, i, open - i).Append(EmOpen).Append(text, open + 1, close - open - 1).Append(EmClose);
+                i = close + 1;
+            }
+            return sb.ToString();
         }
 
         // ---------------- Rect helpers ----------------
@@ -296,7 +389,7 @@ namespace MarsMission
             fill.color = color;
             fill.raycastTarget = true;
             MakeRounded(fill, ProcTex.RoundedFill, radius);
-            AddGlow(rt, Palette.WithAlpha(borderColor, borderColor.a * 0.45f), radius);
+            AddGlow(rt, Palette.WithAlpha(borderColor, borderColor.a * 0.22f), radius);
             AddBorder(rt, borderColor, radius);
             return fill;
         }
@@ -348,6 +441,62 @@ namespace MarsMission
             }
         }
 
+        private static TMP_FontAsset MakeFontAsset(string style)
+        {
+            var font = Resources.Load<Font>(FontFolder + style);
+            if (font == null) return null;
+            var asset = TMP_FontAsset.CreateFontAsset(font);
+            if (asset != null) asset.name = "JetBrainsMono-" + style + " (runtime)";
+            return asset;
+        }
+
+        /// <summary>
+        /// Loads JetBrains Mono from Resources/Fonts and builds dynamic TextMeshPro font assets from it (once).
+        /// If anything is missing the game keeps the previous default font.
+        /// </summary>
+        private static void EnsureGameFont()
+        {
+            if (gameFontState != 0) return;
+            gameFontState = 2;
+            try
+            {
+                gameFont = Resources.Load<Font>(FontFolder + "Regular");
+                if (gameFont == null) return;
+                if (TmpAvailable)
+                {
+                    var regular = MakeFontAsset("Regular");
+                    if (regular == null) return;
+                    var bold = MakeFontAsset("Bold");
+                    var italic = MakeFontAsset("Italic");
+                    var boldItalic = MakeFontAsset("BoldItalic");
+                    var table = regular.fontWeightTable;
+                    if (table != null && table.Length > 7)
+                    {
+                        if (italic != null) table[4].italicTypeface = italic;
+                        if (bold != null) table[7].regularTypeface = bold;
+                        if (boldItalic != null) table[7].italicTypeface = boldItalic;
+                    }
+                    var fallback = TMP_Settings.defaultFontAsset;
+                    if (fallback != null)
+                    {
+                        var list = new System.Collections.Generic.List<TMP_FontAsset> { fallback };
+                        regular.fallbackFontAssetTable = list;
+                        if (bold != null) bold.fallbackFontAssetTable = list;
+                        if (italic != null) italic.fallbackFontAssetTable = list;
+                        if (boldItalic != null) boldItalic.fallbackFontAssetTable = list;
+                    }
+                    gameFontAsset = regular;
+                }
+                gameFontState = 1;
+            }
+            catch (Exception e)
+            {
+                gameFont = null;
+                gameFontAsset = null;
+                Debug.LogWarning("[MarsMission] JetBrains Mono could not be set up; using the default font. " + e.Message);
+            }
+        }
+
         /// <summary>Creates a text label stretched over its parent. Use Place/Stretch on label.Rect to position it.</summary>
         public static UILabel Label(Transform parent, string text, float size, Color color, bool bold = false,
             TextAnchor align = TextAnchor.MiddleLeft)
@@ -357,6 +506,8 @@ namespace MarsMission
             if (TmpAvailable)
             {
                 var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+                EnsureGameFont();
+                if (gameFontAsset != null) t.font = gameFontAsset;
                 t.richText = true;
                 t.raycastTarget = false;
                 label = new UILabel(rt, t, null);
@@ -364,7 +515,8 @@ namespace MarsMission
             else
             {
                 var t = rt.gameObject.AddComponent<LegacyText>();
-                t.font = LegacyFont;
+                EnsureGameFont();
+                t.font = gameFont != null ? gameFont : LegacyFont;
                 t.supportRichText = true;
                 t.raycastTarget = false;
                 t.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -423,6 +575,7 @@ namespace MarsMission
             var border = AddBorder(rt, borderColor, Style.ButtonRadius);
             var label = Label(rt, text, Style.BodySize, textColor, true, TextAnchor.MiddleCenter);
             Stretch(label.Rect, 16f, 4f, 16f, 4f);
+            label.AutoSize();
             rt.gameObject.AddComponent<CanvasGroup>();
 
             var button = rt.gameObject.AddComponent<KitButton>();
@@ -436,7 +589,7 @@ namespace MarsMission
             switch (style)
             {
                 case ButtonStyle.Primary:
-                    fill = Palette.WithAlpha(Palette.Cyan, 0.9f); border = Palette.Cyan; text = Palette.SpaceNavy; glow = Palette.Cyan;
+                    fill = Palette.WithAlpha(Palette.MarsOrange, 0.95f); border = Palette.Sand; text = Palette.NightNavy; glow = Palette.MarsOrange;
                     break;
                 case ButtonStyle.Danger:
                     fill = Palette.WithAlpha(Palette.Danger, 0.85f); border = Palette.Danger; text = Palette.Text; glow = Palette.Danger;
@@ -509,7 +662,9 @@ namespace MarsMission
             var titleLabel = Label(rt, title, Style.BodySize, Palette.Text, true, TextAnchor.UpperLeft);
             Stretch(titleLabel.Rect, Style.Padding, 0f, Style.Padding, Style.Padding);
             var bodyLabel = Label(rt, body, Style.SmallSize, Palette.MutedText, false, TextAnchor.UpperLeft);
-            Stretch(bodyLabel.Rect, Style.Padding, Style.Padding, Style.Padding, Style.Padding + 44f);
+            Stretch(bodyLabel.Rect, Style.Padding, 16f, Style.Padding, Style.Padding + 52f);
+            titleLabel.AutoSize();
+            bodyLabel.AutoSize();
             rt.gameObject.AddComponent<CanvasGroup>();
 
             var card = rt.gameObject.AddComponent<UICard>();
@@ -523,39 +678,7 @@ namespace MarsMission
         /// <summary>Shows a short message at the top of the screen for a few seconds (replaces any current toast).</summary>
         public static void Toast(string text, float seconds = 2.5f)
         {
-            if (toastLayer == null)
-            {
-                Debug.Log("[MarsMission] Toast: " + text);
-                return;
-            }
-            if (activeToast != null) UnityEngine.Object.Destroy(activeToast.gameObject);
-
-            var panel = Panel(toastLayer, new Vector4(0.5f, 1f, 0.5f, 1f), Palette.Panel, Palette.CyanBorder);
-            panel.raycastTarget = false;
-            var rt = panel.rectTransform;
-            rt.pivot = new Vector2(0.5f, 1f);
-            rt.sizeDelta = new Vector2(ToastWidth, ToastHeight);
-            var label = Label(rt, text, Style.BodySize, Palette.Text, true, TextAnchor.MiddleCenter);
-            Stretch(label.Rect, Style.Padding, 8f, Style.Padding, 8f);
-            var group = rt.gameObject.AddComponent<CanvasGroup>();
-            group.blocksRaycasts = false;
-            activeToast = rt;
-
-            float restY = -ToastTopOffset;
-            Tween.To(0f, 1f, ToastFadeSeconds, Ease.OutCubic, t =>
-            {
-                if (group == null) return;
-                group.alpha = t;
-                rt.anchoredPosition = new Vector2(0f, restY + ToastSlide * (1f - t));
-            });
-            Tween.Delay(ToastFadeSeconds + seconds, () =>
-            {
-                if (group == null) return;
-                Tween.To(1f, 0f, ToastFadeSeconds, Ease.InOutSine, t => { if (group != null) group.alpha = t; }, () =>
-                {
-                    if (rt != null) UnityEngine.Object.Destroy(rt.gameObject);
-                });
-            });
+            AlertManager.Toast(text, AlertSeverity.Info, null, Mathf.Max(seconds, 4f));
         }
 
         // ---------------- Tooltips ----------------

@@ -40,7 +40,7 @@ namespace MarsMission
             UIKit.Place(rt, new Vector2(0f, 1f), new Vector2(x, -y), new Vector2(width, height));
 
         /// <summary>A small uppercase section caption at the top-left of a panel.</summary>
-        public static UILabel Caption(Transform parent, string text, float x = Style.Padding, float y = 12f, float width = 600f)
+        public static UILabel Caption(Transform parent, string text, float x = Style.Padding, float y = 16f, float width = 600f)
         {
             var label = UIKit.Label(parent, text, Style.SmallSize, Palette.Cyan, true, TextAnchor.UpperLeft);
             TopLeft(label.Rect, x, y, width, 28f);

@@ -12,8 +12,8 @@ namespace MarsMission
     public static class DevMenu
     {
         private const float PanelWidth = 380f;
-        private const float RowHeight = 50f;
-        private const float RowSpacing = 8f;
+        private const float RowHeight = 34f;
+        private const float RowSpacing = 4f;
 
         private static GameObject panel;
 
@@ -23,15 +23,15 @@ namespace MarsMission
         /// <summary>Adds the DEV button and hidden panel to the HUD layer. Does nothing in release builds (Debug.isDebugBuild is true only in the Editor and development builds).</summary>
         public static void Install(RectTransform hud)
         {
-            if (!Debug.isDebugBuild) return;
+            if (!Debug.isDebugBuild || !Balance.DevMenuEnabled) return;
 
             var toggle = UIKit.Button(hud, "DEV", ButtonStyle.Ghost, Toggle);
             UIKit.Place((RectTransform)toggle.transform, new Vector2(1f, 0f), new Vector2(-Style.Spacing, Style.Spacing), new Vector2(110f, 48f));
             toggle.Label.Size = Style.SmallSize;
 
             var ids = (ScreenId[])Enum.GetValues(typeof(ScreenId));
-            float height = (ids.Length + 2) * (RowHeight + RowSpacing) + 70f;
-            var bg = UIKit.Panel(hud, new Vector4(0f, 0f, 0f, 0f), Palette.WithAlpha(Palette.PanelOpaque, 0.95f), Palette.Amber);
+            float height = (ids.Length + 3) * (RowHeight + RowSpacing) + 70f;
+            var bg = UIKit.Panel(hud, new Vector4(0f, 0f, 0f, 0f), Palette.WithAlpha(Palette.PanelOpaque, 0.97f), Palette.Amber);
             UIKit.Place(bg.rectTransform, new Vector2(1f, 0f), new Vector2(-Style.Spacing, 80f), new Vector2(PanelWidth, height));
             panel = bg.gameObject;
 
@@ -46,6 +46,7 @@ namespace MarsMission
                 string label = ScreenFlow.DisplayName(id) + (ScreenManager.Instance != null && ScreenManager.Instance.HasScreen(id) ? "" : "  (placeholder)");
                 AddRow(column, label, () => Jump(id));
             }
+            AddRow(column, "Text audit (F9)", () => { Toggle(); TextFitAudit.Run(); });
             AddRow(column, "Reset GameState", () => { GameState.ResetAll(); UIKit.Toast("GameState reset."); });
             AddRow(column, "Close", Toggle);
             panel.SetActive(false);

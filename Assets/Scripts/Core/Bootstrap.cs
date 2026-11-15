@@ -21,6 +21,9 @@ namespace MarsMission
 
         private static bool started;
 
+        /// <summary>The full-screen layer for pop-ups (learn cards, pause menu, settings). Null until the game has started.</summary>
+        public static RectTransform PopupLayer { get; private set; }
+
         /// <summary>Clears static state before each Play session (this project disables domain reload).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -34,6 +37,13 @@ namespace MarsMission
             ScreenManager.ResetStatics();
             DevMenu.ResetStatics();
             LearnCards.ResetStatics();
+            GameSettings.ResetStatics();
+            AlertManager.ResetStatics();
+            HelpPanel.ResetStatics();
+            PauseMenu.ResetStatics();
+            SettingsPanel.ResetStatics();
+            PopupLayer = null;
+            Time.timeScale = 1f;
         }
 
         /// <summary>Entry point: runs once after the first scene loads.</summary>
@@ -57,6 +67,8 @@ namespace MarsMission
             var hud = Layer("HUD", canvasRect);
             var popups = Layer("Popups", canvasRect);
             LearnCards.Configure(popups);
+            PopupLayer = popups;
+            root.AddComponent<PauseWatcher>();
             var toasts = Layer("Toasts", canvasRect);
             var tooltips = Layer("Tooltips", canvasRect);
             var fadeLayer = Layer("Fade", canvasRect);
@@ -69,6 +81,7 @@ namespace MarsMission
             var loading = UIKit.Label(fadeLayer, "INITIALISING MISSION SYSTEMS", Style.SmallSize, Palette.MutedText, true, TextAnchor.MiddleCenter);
 
             UIKit.Configure(toasts, tooltips);
+            AlertManager.Configure(toasts, popups);
             var audio = root.AddComponent<AudioSynth>();
             var particles = root.AddComponent<Particles>();
             particles.Initialize(parking);
@@ -102,13 +115,13 @@ namespace MarsMission
             AudioSynth.MuteChanged += m => { if (mute != null) mute.Text = MuteText(m); };
             UIKit.Tooltip(mute.gameObject, "Turn all sound on or off.");
 
-            var menu = UIKit.Button(hud, "MENU", ButtonStyle.Ghost, BackToTitle);
+            var menu = UIKit.Button(hud, "MENU", ButtonStyle.Ghost, PauseMenu.Toggle);
             UIKit.Place((RectTransform)menu.transform, new Vector2(1f, 1f),
                 new Vector2(-Style.Spacing - MuteButtonWidth - HudGap, -Style.Spacing), new Vector2(MenuButtonWidth, MuteButtonHeight));
             menu.Label.Size = Style.SmallSize;
-            UIKit.Tooltip(menu.gameObject, "Restart: go back to the title screen.");
+            UIKit.Tooltip(menu.gameObject, "Pause menu: resume, settings, restart or quit to the title (Esc or P).");
 
-            var help = UIKit.Button(hud, "?", ButtonStyle.Secondary, LearnCards.ShowForCurrentScreen);
+            var help = UIKit.Button(hud, "?", ButtonStyle.Secondary, () => HelpPanel.Open(1));
             UIKit.Place((RectTransform)help.transform, new Vector2(1f, 1f),
                 new Vector2(-Style.Spacing - MuteButtonWidth - MenuButtonWidth - HudGap * 2f, -Style.Spacing), new Vector2(HelpButtonWidth, MuteButtonHeight));
             UIKit.Tooltip(help.gameObject, "Learn: the real science behind this screen.");
@@ -116,13 +129,6 @@ namespace MarsMission
         }
 
         private static string MuteText(bool muted) => muted ? "MUTED" : "SOUND ON";
-
-        private static void BackToTitle()
-        {
-            LearnCards.Hide();
-            GameState.ResetAll();
-            if (ScreenManager.Instance != null) ScreenManager.Instance.Show(ScreenNames.Title);
-        }
 
         private static void SetUpCamera()
         {

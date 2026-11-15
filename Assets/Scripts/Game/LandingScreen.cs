@@ -89,8 +89,11 @@ namespace MarsMission
                 dot.sprite = ProcTex.Circle;
                 dot.color = Palette.Text;
                 dot.raycastTarget = false;
-                var label = UIKit.Label(rt, ShortName(site.name), 18f, Palette.Text, true, TextAnchor.UpperCenter);
-                UIKit.Place(label.Rect, new Vector2(0.5f, 0f), new Vector2(0f, 8f), new Vector2(320f, 26f));
+                var scrim = UIKit.AddRounded(rt, "Label Scrim", Palette.WithAlpha(Palette.NightNavy, 0.8f), 8f);
+                UIKit.Place(scrim.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 4f), new Vector2(300f, 32f));
+                scrim.rectTransform.pivot = new Vector2(0.5f, 1f);
+                var label = UIKit.Label(scrim.rectTransform, ShortName(site.name), 18f, Palette.Text, true, TextAnchor.MiddleCenter);
+
 
                 string id = site.id;
                 var button = rt.gameObject.AddComponent<Button>();

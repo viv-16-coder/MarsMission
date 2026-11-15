@@ -13,8 +13,8 @@ namespace MarsMission
     public sealed class KitButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
     {
-        private const float IdleGlowPrimary = 0.45f;
-        private const float HoverGlow = 1f;
+        private const float IdleGlowPrimary = 0.2f;
+        private const float HoverGlow = 0.35f;
 
         /// <summary>Called when the button is clicked while interactable.</summary>
         public Action OnClick;

@@ -71,7 +71,7 @@ namespace MarsMission
 
         private void ApplyGlow()
         {
-            if (glow != null) glow.color = Palette.WithAlpha(Palette.Cyan, glowLevel);
+            if (glow != null) glow.color = Palette.WithAlpha(Palette.Cyan, glowLevel * Palette.UiGlowMax);
         }
 
         private void Update()

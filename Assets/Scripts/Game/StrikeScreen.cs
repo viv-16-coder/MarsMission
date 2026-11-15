@@ -431,6 +431,8 @@ namespace MarsMission
 
         public override void Tick(float dt)
         {
+            if (AlertManager.ModalOpen || PauseMenu.IsOpen) return;
+            AlertManager.Supply("s.oxygen", "Oxygen", GameState.oxygenLeft / Balance.OxygenStart, "Weld every patch you have found onto the breach *now*.");
             time += dt;
             phaseTime += dt;
             float wave = 0.5f + 0.5f * Mathf.Sin(time * Mathf.PI * 3f);

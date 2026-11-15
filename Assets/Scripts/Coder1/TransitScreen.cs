@@ -193,6 +193,14 @@ namespace MarsMission
 
         public override void Tick(float dt)
         {
+            if (AlertManager.ModalOpen || PauseMenu.IsOpen) return;
+            if (phase == Phase.Flying)
+            {
+                AlertManager.Supply("t.fuel", "Fuel", GameState.fuelLeft / Mathf.Max(1f, GameRules.FuelCapacity()), "Switch to *Eco* speed to stretch what is left.");
+                AlertManager.Supply("t.food", "Food", GameState.foodLeft / Mathf.Max(1f, GameRules.FoodStart()), "A faster transit uses less food but more fuel.");
+                AlertManager.Supply("t.power", "Power", GameState.powerLeft / Balance.PowerStart, "More solar panels would have kept the battery up.");
+                AlertManager.Supply("t.oxygen", "Oxygen", GameState.oxygenLeft / Balance.OxygenStart, "Seal any breach quickly to save air.");
+            }
             time += dt;
             phaseTime += dt;
             switch (phase)
