@@ -14,7 +14,7 @@
     },
     {
       "key": "title.judge",
-      "text": "Judge Mode (90 s demo)"
+      "text": "Judge Mode (90s demo)"
     },
     {
       "key": "title.sources",
@@ -22,7 +22,7 @@
     },
     {
       "key": "title.footer",
-      "text": "Built for NASA Space Apps 2026. AI-assisted with Claude Code."
+      "text": "Built for NASA Space Apps Challenge 2026."
     },
     {
       "key": "design.welcome",
@@ -138,7 +138,7 @@
     },
     {
       "key": "sources.ai",
-      "text": "AI-use disclosure: this game was built with AI assistance (Claude Code). Every script is marked \"AI-assisted: Claude Code\"."
+      "text": "AI-use disclosure: this game was built with AI **assistance** (Claude Code)\"."
     },
     {
       "key": "sources.balance",

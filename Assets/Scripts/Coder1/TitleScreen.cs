@@ -10,7 +10,7 @@ namespace MarsMission
     /// </summary>
     public sealed class TitleScreen : GameScreen
     {
-        private const float MarsDiameter = 820f;
+        private const float MarsDiameter = 740f;
         private const float MarsSpin = 0.006f;
         private const float EarthDiameter = 150f;
         private const float EarthSpin = 0.02f;
@@ -51,7 +51,7 @@ namespace MarsMission
             moteLayer = UIKit.Stretch(UIKit.Rect("Motes", root));
 
             mars = SceneryKit.Planet(root, PlanetKind.Mars, MarsDiameter, MarsSpin);
-            UIKit.PlaceCentered(mars, new Vector2(1f, 0.5f), new Vector2(-300f, -20f), new Vector2(MarsDiameter, MarsDiameter));
+            UIKit.PlaceCentered(mars, new Vector2(1f, 0.5f), new Vector2(-470f, -20f), new Vector2(MarsDiameter, MarsDiameter));
             marsRest = mars.anchoredPosition;
 
             var earth = SceneryKit.Planet(root, PlanetKind.Earth, EarthDiameter, EarthSpin);

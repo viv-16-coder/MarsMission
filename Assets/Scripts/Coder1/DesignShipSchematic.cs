@@ -32,11 +32,14 @@ namespace MarsMission
         private static readonly float[] PodX = { -46f, 0f, 46f };
         private const float PodY = 108f;
 
-        private static readonly Color HullColor = new Color(0.86f, 0.9f, 0.96f);
-        private static readonly Color ShieldColor = new Color(0.47f, 0.57f, 0.72f);
-        private static readonly Color WingColor = new Color(0.12f, 0.22f, 0.45f);
-        private static readonly Color TankColor = new Color(0.95f, 0.62f, 0.25f);
-        private static readonly Color RocketColor = new Color(0.55f, 0.6f, 0.7f);
+        private static readonly Color HullColor = new Color(0.78f, 0.72f, 0.64f);
+        private static readonly Color ShieldColor = new Color(0.46f, 0.45f, 0.48f);
+        private static readonly Color WingColor = new Color(0.17f, 0.22f, 0.34f);
+        private static readonly Color TankColor = new Color(0.74f, 0.5f, 0.3f);
+        private static readonly Color RocketColor = new Color(0.5f, 0.47f, 0.46f);
+        private static readonly Color WindowColor = new Color(0.42f, 0.66f, 0.7f);
+        private static readonly Color FoodColor = new Color(0.45f, 0.62f, 0.46f);
+        private static readonly Color SpareColor = new Color(0.8f, 0.62f, 0.36f);
 
         private sealed class Piece
         {
@@ -67,29 +70,29 @@ namespace MarsMission
             tankR = Add("Fuel Tank R", TankColor, new Vector2(0.5f, 1f), new Vector2(40f, HullBottom - 3f), 22f);
             wingL = Add("Solar Wing L", WingColor, new Vector2(1f, 0.5f), new Vector2(-HullWidth * 0.5f - 36f, 95f), 4f);
             wingR = Add("Solar Wing R", WingColor, new Vector2(0f, 0.5f), new Vector2(HullWidth * 0.5f + 36f, 95f), 4f);
-            UIKit.AddBorder(wingL.Rt, Palette.WithAlpha(Palette.Cyan, 0.7f), 4f);
-            UIKit.AddBorder(wingR.Rt, Palette.WithAlpha(Palette.Cyan, 0.7f), 4f);
+            UIKit.AddBorder(wingL.Rt, Palette.WithAlpha(WindowColor, 0.7f), 4f);
+            UIKit.AddBorder(wingR.Rt, Palette.WithAlpha(WindowColor, 0.7f), 4f);
             shieldL = Add("Shield L", ShieldColor, new Vector2(1f, 0f), new Vector2(-HullWidth * 0.5f - 2f, HullBottom + 10f), 6f);
             shieldR = Add("Shield R", ShieldColor, new Vector2(0f, 0f), new Vector2(HullWidth * 0.5f + 2f, HullBottom + 10f), 6f);
 
             var hull = Add("Hull", HullColor, new Vector2(0.5f, 0f), new Vector2(0f, HullBottom), 30f);
             hull.TargetSize = hull.Rt.sizeDelta = new Vector2(HullWidth, HullHeight);
-            var stripe = Add("Hull Stripe", Palette.MarsOrange, new Vector2(0.5f, 0f), new Vector2(0f, HullBottom + 30f), 2f);
+            var stripe = Add("Hull Stripe", Palette.Rust, new Vector2(0.5f, 0f), new Vector2(0f, HullBottom + 30f), 2f);
             stripe.TargetSize = stripe.Rt.sizeDelta = new Vector2(HullWidth, 8f);
 
             mast = Add("Antenna Mast", RocketColor, new Vector2(0.5f, 0f), new Vector2(0f, HullBottom + HullHeight), 2f);
             dish = Add("Antenna Dish", HullColor, new Vector2(0.5f, 0f), new Vector2(0f, HullBottom + HullHeight + 18f), 0f, ProcTex.Circle);
 
-            var window = Add("Window", Palette.Cyan, new Vector2(0.5f, 0.5f), new Vector2(0f, 58f), 0f, ProcTex.Circle);
+            var window = Add("Window", WindowColor, new Vector2(0.5f, 0.5f), new Vector2(0f, 58f), 0f, ProcTex.Circle);
             window.TargetSize = window.Rt.sizeDelta = new Vector2(34f, 34f);
 
             for (int i = 0; i < food.Length; i++)
             {
-                food[i] = Add("Food Module", Palette.Success, new Vector2(0.5f, 0.5f), FoodSpots[i], 6f);
+                food[i] = Add("Food Module", FoodColor, new Vector2(0.5f, 0.5f), FoodSpots[i], 6f);
             }
             for (int i = 0; i < spares.Length; i++)
             {
-                spares[i] = Add("Spare Crate", Palette.Amber, new Vector2(0.5f, 0.5f), SpareSpots[i], 4f);
+                spares[i] = Add("Spare Crate", SpareColor, new Vector2(0.5f, 0.5f), SpareSpots[i], 4f);
             }
             for (int i = 0; i < pods.Length; i++)
             {
