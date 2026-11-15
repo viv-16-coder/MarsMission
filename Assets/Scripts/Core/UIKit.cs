@@ -72,7 +72,9 @@ namespace MarsMission
         public void SetAlpha(float alpha) => Color = Palette.WithAlpha(Color, alpha);
 
         /// <summary>Height the text needs at the label's current width.</summary>
-        public float PreferredHeight => LayoutUtility.GetPreferredHeight(Rect);
+        public float PreferredHeight => tmp != null
+            ? tmp.GetPreferredValues(tmp.text, Rect.rect.width, 0f).y
+            : LayoutUtility.GetPreferredHeight(Rect);
 
         /// <summary>Width the text needs on one line.</summary>
         public float PreferredWidth => LayoutUtility.GetPreferredWidth(Rect);

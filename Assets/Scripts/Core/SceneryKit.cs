@@ -37,8 +37,8 @@ namespace MarsMission
     /// </summary>
     public static class SceneryKit
     {
-        private static readonly Color Hull = new Color(0.86f, 0.9f, 0.96f);
-        private static readonly Color HullShadow = new Color(0.62f, 0.68f, 0.78f);
+        private static readonly Color Hull = new Color(0.78f, 0.72f, 0.64f);
+        private static readonly Color HullShadow = new Color(0.55f, 0.5f, 0.47f);
         private static readonly Color SuitWhite = new Color(0.94f, 0.95f, 0.98f);
         private static readonly Color Visor = new Color(0.1f, 0.28f, 0.42f);
         private static readonly Color MarsGlow = new Color(1f, 0.45f, 0.25f, 0.5f);
@@ -113,7 +113,7 @@ namespace MarsMission
             frame.sprite = ProcTex.Circle;
             frame.color = HullShadow;
             frame.raycastTarget = false;
-            var glass = UIKit.AddImage(window, "Glass", ProcTex.Circle, Palette.Cyan);
+            var glass = UIKit.AddImage(window, "Glass", ProcTex.Circle, new Color(0.42f, 0.66f, 0.7f));
             UIKit.Stretch(glass.rectTransform, 4f, 4f, 4f, 4f);
 
             var nozzle = UIKit.Rect("Engine Point", root);

@@ -347,25 +347,25 @@ namespace MarsMission
         {
             float start = GameRules.StartingBudget();
             strip.Set(ResourceKind.Mass, capacity > 0 ? mass / capacity : 1f,
-                capacity > 0 ? mass.ToString("0") + " / " + capacity : mass.ToString("0") + " / no rocket", capacity > 0 && mass > capacity);
+                capacity > 0 ? mass.ToString("0") + " / " + capacity : mass.ToString("0") + " / ?", capacity > 0 && mass > capacity);
             strip.Set(ResourceKind.Budget, budget / start, budget.ToString("0") + " / " + start.ToString("0"), budget < 0f);
 
             float draw = GameRules.MeanInstrumentPowerDraw();
             bool noPower = GameState.solarLevel == 0 && GameState.instrumentIds.Count > 0;
-            strip.Set(ResourceKind.Power, GameRules.SolarFactor() / 2.2f, "x" + GameRules.SolarFactor().ToString("0.0") + " sun · " + draw.ToString("0.#") + " draw", noPower);
+            strip.Set(ResourceKind.Power, GameRules.SolarFactor() / 2.2f, "sun x" + GameRules.SolarFactor().ToString("0.0"), noPower);
 
             float perSample = GameRules.DataPerSample();
             float downlink = GameRules.DownlinkPerSend() * Balance.MaxDataSends;
             float made = perSample * Balance.MaxSamples;
-            strip.Set(ResourceKind.Data, made > 0f ? downlink / made : 1f, downlink.ToString("0") + " of " + made.ToString("0") + " home",
+            strip.Set(ResourceKind.Data, made > 0f ? downlink / made : 1f, downlink.ToString("0") + " of " + made.ToString("0"),
                 made > 0f && downlink < made * 0.5f);
 
             var window = GameData.FindWindow(GameState.windowId);
             float delay = window != null ? GameRules.SignalDelayMinutes(window.distanceMillionKm) : 0f;
             strip.Set(ResourceKind.Comms, GameState.antennaLevel / 3f,
-                window != null ? delay.ToString("0.0") + " min delay" : "no window");
+                window != null ? delay.ToString("0.0") + " min" : "no window");
             strip.Set(ResourceKind.Time, window != null ? 1f - window.distanceMillionKm / Balance.MaxEarthMarsMillionKm : 0f,
-                window != null ? "about " + Balance.TransitDays[Balance.SpeedNormal].ToString("0") + " days" : "no window");
+                window != null ? Balance.TransitDays[Balance.SpeedNormal].ToString("0") + " days" : "no window");
 
             string objective = GameState.objectiveId;
             strip.SetCritical(ResourceKind.Mass, objective == "ice");

@@ -333,7 +333,7 @@ namespace MarsMission
                 for (int x = 0; x < size; x++)
                 {
                     float d = new Vector2(x + 0.5f - r, y + 0.5f - r).magnitude / r;
-                    float a = d > 1f ? Mathf.Clamp01(1f - (d - 1f) * 12f) * 0.8f : Mathf.Pow(d, 8f);
+                    float a = d > 1f ? 0f : Mathf.Pow(d, 8f) * Mathf.Clamp01((1f - d) * r * 0.5f);
                     // Brighter on the lit (upper-left) side.
                     float side = 0.55f + 0.45f * Mathf.Clamp01(((r - x) + (y - r)) / (2f * r) + 0.5f);
                     px[y * size + x] = White(a * side * 0.9f);
