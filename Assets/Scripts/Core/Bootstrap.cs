@@ -1,4 +1,3 @@
-// AI-assisted: Claude Code
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
