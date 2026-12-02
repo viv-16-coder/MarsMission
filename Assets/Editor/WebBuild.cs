@@ -1,4 +1,3 @@
-// AI-assisted: Claude Code
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
