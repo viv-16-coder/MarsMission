@@ -1,4 +1,3 @@
-// AI-assisted: Claude Code
 namespace MarsMission {
   /// <summary>
   /// The only global mutable state in the game: every player choice and simulation value, act by act.
