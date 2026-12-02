@@ -1,4 +1,3 @@
-// AI-assisted: Claude Code
 using UnityEngine;
 
 namespace MarsMission
