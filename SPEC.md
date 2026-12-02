@@ -4,8 +4,7 @@
 - Engine: Unity 6.6 (6000.6.9f1), Universal 2D template, macOS Apple silicon. Output target: Web (WebGL) build hosted on itch.io. Judges open it in a browser with no login.
 - Current repo state: scene Assets/Scenes/01_design.unity (only a Main Camera), folders Assets/Art, Prefabs, Resources, Scenes, Scripts/Coder1, Scripts/Coder2, and a minimal Scripts/Coder1/GameState.cs (to be replaced by the full version below). Claude Code cannot click in the Unity Editor and cannot run Unity, so all code must compile first time. Re-read every file for compile errors before finishing.
 - Time is the scarcest resource. Build a working vertical slice first, then polish. Visual quality matters as much as function.
-- AI-use disclosure is REQUIRED by the competition: every script starts with the comment `// AI-assisted: Claude Code`, and the game has a "Data and sources" screen.
-
+- 
 # 2. THE COMPETITION BRIEF (what we must satisfy)
 "Designing a space mission requires careful consideration of competing demands, including mission objectives, spacecraft design, scientific instruments, launch vehicles, budgets, power, mass, communications, and orbital constraints. For students who rarely get to experiment with an entire mission from concept to operation, these trade-offs often remain abstract. Create an interactive game that allows participants to design, manage, and simulate a complete space mission while making engineering decisions, managing limited resources, and evaluating how each choice shapes the success of their mission."
 Judging criteria: Impact, Creativity, Validity (real physics and NASA data), Relevance (covers the brief), Presentation. The game must clearly show cause and effect between design choices and later outcomes.
