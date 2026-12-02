@@ -1,17 +1,3 @@
-# TASK FOR YOU (the AI model reading this)
-
-You are a senior Unity 6 game developer, technical director and prompt engineer. Below is the COMPLETE specification of a 2D browser game my team is building at the NASA Space Apps hackathon. Write ONE extremely detailed MASTER PROMPT that I will paste into Claude Code (an AI coding agent working inside my Unity project folder) so it can build the ENTIRE game with as little manual work from me as possible.
-
-## Your output must contain
-1. The MASTER PROMPT in a single code block, ready to paste. It must be self-contained (Claude Code will NOT see this document) and written as direct instructions to Claude Code.
-2. The master prompt must be organised as 5 PHASES (section 16). Claude Code finishes a phase, runs its self-checks, summarises, and STOPS until I say "continue".
-3. After the master prompt, give 5 short "continue" prompts (one per phase) in case the session loses context.
-4. Do not drop, shorten or change any number, name, path, data value, colour, text string or visual detail below. Keep my defaults. Items marked TODO stay TODO.
-5. Do not invent NASA facts. Use only the data in section 13.
-6. End with a short "Assumptions and ambiguities" list.
-
----
-
 # 1. CONTEXT AND CONSTRAINTS
 - Event: NASA Space Apps Challenge, 14-15 Nov 2026. Today is build day. Build must stop by 22:30 tonight, with polish and submission tomorrow morning.
 - Team: 6 people. 3 coders (Coder1, Coder2, Coder3), 2 designers, 1 pitch lead. Each coder runs their own Claude Code session on their own machine; all share one GitHub repo via GitHub Desktop.
